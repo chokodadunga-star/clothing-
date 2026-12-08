@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — YOURBRAND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scanlines"></div>
+
+  <nav>
+    <a class="nav-logo" href="/home"><span>★</span><span class="brand-name">YOURBRAND</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="/women">Women</a>
+      <a href="/men">Men</a>
+      <a href="/unisex">Unisex</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/cart">Bag (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="category-hero" style="min-height: 50vh;">
+      <span class="section-label">Get in Touch</span>
+      <h1 class="section-title">We'd Love to Hear From You</h1>
+      <p class="section-sub">Questions, feedback, or just want to say hello — we read every message.</p>
+    </section>
+
+    <section class="section-content">
+      <div class="contact-layout">
+        <!-- Form -->
+        <div class="contact-form-wrap reveal-card">
+          <h3 style="margin-bottom: 30px;">Send a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cFirstName">First Name <span class="required">*</span></label>
+                <input type="text" id="cFirstName" name="firstName" class="form-input" required autocomplete="given-name">
+              </div>
+              <div class="form-group">
+                <label for="cLastName">Last Name <span class="required">*</span></label>
+                <input type="text" id="cLastName" name="lastName" class="form-input" required autocomplete="family-name">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cEmail">Email <span class="required">*</span></label>
+                <input type="email" id="cEmail" name="email" class="form-input" required autocomplete="email">
+              </div>
+              <div class="form-group">
+                <label for="cPhone">Phone</label>
+                <input type="tel" id="cPhone" name="phone" class="form-input" autocomplete="tel" placeholder="+91 XXXXX XXXXX">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cSubject">Subject <span class="required">*</span></label>
+              <select id="cSubject" name="subject" class="form-input" required>
+                <option value="">Select a topic</option>
+                <option value="order">Order Inquiry</option>
+                <option value="returns">Returns & Exchanges</option>
+                <option value="sizing">Sizing Help</option>
+                <option value="wholesale">Wholesale / B2B</option>
+                <option value="press">Press & Media</option>
+                <option value="careers">Careers</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cMessage">Message <span class="required">*</span></label>
+              <textarea id="cMessage" name="message" class="form-input" rows="6" required placeholder="Tell us what's on your mind..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-full" id="contactSubmit">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loading" style="display:none;">Sending...</span>
+            </button>
+            <p class="form-note" id="formNote" style="display:none; margin-top:16px; text-align:center;"></p>
+          </form>
+        </div>
+
+        <!-- Info cards -->
+        <div class="contact-info">
+          <div class="info-card reveal-card">
+            <span class="info-icon">✉️</span>
+            <h4>Email Us</h4>
+            <p style="color: var(--text-muted);">hello@yourbrand.in</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">We reply within 24 hours on weekdays.</p>
+          </div>
+          <div class="info-card reveal-card">
+            <span class="info-icon">📞</span>
+            <h4>Call / WhatsApp</h4>
+            <p id="contactPhone" style="font-weight: 600;">+91 00000 00000</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Mon–Fri, 10am–6pm IST</p>
+          </div>
+          <div class="info-card reveal-card">
+            <span class="info-icon">📍</span>
+            <h4>Visit Our Studio</h4>
+            <p style="color: var(--text-muted);">YourBrand Studio<br>123 MG Road, Bengaluru 560001<br>Karnataka, India</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">By appointment only — email to book.</p>
+          </div>
+          <div class="info-card reveal-card">
+            <span class="info-icon">📦</span>
+            <h4>Returns Address</h4>
+            <p style="color: var(--text-muted);">YourBrand Returns<br>123 MG Road, Bengaluru 560001</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Include order ID. 14-day window.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social / Newsletter -->
+    <section class="section-content reveal-card" style="text-align: center; background: var(--bg-darker);">
+      <span class="section-label">Stay Connected</span>
+      <h2 class="section-title">Join the Nude Collective</h2>
+      <p class="section-sub" style="max-width: 500px; margin: 0 auto 30px;">
+        Early access to drops, styling guides, and behind-the-scenes. No spam. Unsubscribe anytime.
+      </p>
+      <form id="newsletterForm" style="display: flex; gap: 12px; max-width: 420px; margin: 0 auto;">
+        <input type="email" class="form-input" placeholder="your@email.com" required style="flex: 1;">
+        <button type="submit" class="btn-primary">Subscribe</button>
+      </form>
+      <p id="newsletterNote" style="margin-top:12px; display:none;"></p>
+      <div class="social-links" style="margin-top: 40px; display: flex; gap: 20px; justify-content: center;">
+        <a href="https://instagram.com" target="_blank" class="social-link" aria-label="Instagram">📷</a>
+        <a href="https://twitter.com" target="_blank" class="social-link" aria-label="Twitter">𝕏</a>
+        <a href="https://youtube.com" target="_blank" class="social-link" aria-label="YouTube">▶️</a>
+        <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn">💼</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><h3 class="brand-name">YOURBRAND</h3>
+        <p>Nude is the new luxury. Premium neutral clothing made to feel like skin.</p></div>
+      <div class="footer-col"><h4>Shop</h4>
+        <a href="/women">Women</a><a href="/men">Men</a><a href="/unisex">Unisex</a></div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a></div>
+      <div class="footer-col"><h4>Account</h4>
+        <a href="/cart">Your Bag</a><a href="/checkout">Checkout</a><a href="/admin">Admin</a></div>
+    </div>
+    <div class="footer-bottom">© 2025 YOURBRAND. All rights reserved.</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
+  <script>
+    document.querySelectorAll('.brand-name').forEach(el => el.textContent = BRAND.name);
+    document.getElementById('contactPhone').textContent = BRAND.whatsapp;
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('contactSubmit');
+      const note = document.getElementById('formNote');
+      const btnText = btn.querySelector('.btn-text');
+      const btnLoading = btn.querySelector('.btn-loading');
+
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline';
+      btn.disabled = true;
+
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+
+      try {
+        // In a real app, this would POST to a server endpoint
+        // For demo, simulate success
+        await new Promise(r => setTimeout(r, 1000));
+        note.textContent = '✓ Message sent! We\'ll get back to you within 24 hours.';
+        note.style.color = 'var(--success)';
+        e.target.reset();
+      } catch (err) {
+        note.textContent = 'Something went wrong. Please email us directly.';
+        note.style.color = 'var(--error)';
+      }
+      note.style.display = 'block';
+      btnText.style.display = 'inline';
+      btnLoading.style.display = 'none';
+      btn.disabled = false;
+    });
+
+    // Newsletter
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const note = document.getElementById('newsletterNote');
+      note.textContent = '✓ You\'re subscribed! Welcome to the collective.';
+      note.style.color = 'var(--success)';
+      note.style.display = 'block';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

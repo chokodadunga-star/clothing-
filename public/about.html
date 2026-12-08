@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — YOURBRAND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scanlines"></div>
+
+  <nav>
+    <a class="nav-logo" href="/home"><span>★</span><span class="brand-name">YOURBRAND</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="/women">Women</a>
+      <a href="/men">Men</a>
+      <a href="/unisex">Unisex</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/cart">Bag (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="category-hero" style="min-height: 60vh;">
+      <span class="section-label">Our Story</span>
+      <h1 class="section-title">Less Noise.<br>More Skin.</h1>
+      <p class="section-sub" style="max-width: 700px; margin: 0 auto;">Why we started YOURBRAND, and why nude will always be our only color.</p>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="section-content reveal-card">
+      <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <span class="section-label">Philosophy</span>
+        <h2 class="section-title">Clothing Should Feel Like a Second Skin</h2>
+        <p class="section-sub" style="max-width: 700px; margin: 0 auto 60px;">
+          We didn't start with a trend. We started with a feeling — the quiet confidence of wearing something
+          that fits so well, you forget it's there. No logos shouting. No seasons chasing you. Just pieces
+          that feel like they were always yours.
+        </p>
+
+        <div class="values-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 60px; text-align: left;">
+          <div class="value-card reveal-card">
+            <span class="value-icon">✦</span>
+            <h3>One Nude Spectrum</h3>
+            <p>Every shade we make lives inside one harmonious nude family. Everything matches everything — no guesswork, no clashing.</p>
+          </div>
+          <div class="value-card reveal-card">
+            <span class="value-icon">✦</span>
+            <h3>Fabric First</h3>
+            <p>We source only fabrics that touch well and age well — organic cottons, Tencel™, linen blends, recycled nylons. Hand-feel is non-negotiable.</p>
+          </div>
+          <div class="value-card reveal-card">
+            <span class="value-icon">✦</span>
+            <h3>Quiet Construction</h3>
+            <p>Flat seams, hidden finishes, considered proportions. Details you feel, not see. Made in small batches by partners we know by name.</p>
+          </div>
+          <div class="value-card reveal-card">
+            <span class="value-icon">✦</span>
+            <h3>No Seasonal Churn</h3>
+            <p>Core pieces stay. Limited drops complement, never replace. Buy once, wear for years. That's the only sustainability that matters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Nude Spectrum -->
+    <section class="section-content reveal-card" style="background: var(--bg-darker);">
+      <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <span class="section-label">The Palette</span>
+        <h2 class="section-title">Five Shades. Infinite Outfits.</h2>
+        <p class="section-sub" style="max-width: 700px; margin: 0 auto 60px;">
+          Our entire collection lives in these five tones. Mix any top with any bottom — they were made for each other.
+        </p>
+
+        <div class="swatch-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px;">
+          <div class="swatch reveal-card">
+            <div class="swatch-color" style="background: #f5f0eb;"></div>
+            <h4>Raw Linen</h4><p>The warmest white. Unbleached, undyed, honest.</p>
+          </div>
+          <div class="swatch reveal-card">
+            <div class="swatch-color" style="background: #e8dcc8;"></div>
+            <h4>Sand Dune</h4><p>Classic nude. Works on every skin tone.</p>
+          </div>
+          <div class="swatch reveal-card">
+            <div class="swatch-color" style="background: #d4b896;"></div>
+            <h4>Warm Clay</h4><p>Earthy depth. The perfect transition shade.</p>
+          </div>
+          <div class="swatch reveal-card">
+            <div class="swatch-color" style="background: #b8957e;"></div>
+            <h4>Toasted Almond</h4><p>Rich, sophisticated. Evening-ready neutral.</p>
+          </div>
+          <div class="swatch reveal-card">
+            <div class="swatch-color" style="background: #8b735c;"></div>
+            <h4>Deep Bark</h4><p>Our darkest nude. Almost chocolate, never black.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Made Responsibly -->
+    <section class="section-content reveal-card">
+      <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <span class="section-label">Responsibility</span>
+        <h2 class="section-title">Made in India. Made Right.</h2>
+        <p class="section-sub" style="max-width: 700px; margin: 0 auto 60px;">
+          Every YOURBRAND piece is cut and sewn in our partner workshops across India — from Tamil Nadu's cotton belt to Delhi's garment clusters.
+          We visit regularly. We know the makers. We pay fair wages. No middlemen, no mystery.
+        </p>
+
+        <div class="stats-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px;">
+          <div class="stat-box reveal-card">
+            <span class="stat-value" data-count="12" data-suffix="+">0</span>
+            <span class="stat-label">Partner Workshops</span>
+          </div>
+          <div class="stat-box reveal-card">
+            <span class="stat-value" data-count="400" data-suffix="+">0</span>
+            <span class="stat-label">Makers Employed</span>
+          </div>
+          <div class="stat-box reveal-card">
+            <span class="stat-value" data-count="95" data-suffix="%">0</span>
+            <span class="stat-label">Fabric Traceability</span>
+          </div>
+          <div class="stat-box reveal-card">
+            <span class="stat-value" data-count="0" data-suffix="">0</span>
+            <span class="stat-label">Plastic in Packaging</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder note -->
+    <section class="section-content reveal-card" style="text-align: center; background: var(--text-dark); color: var(--text-light);">
+      <div style="max-width: 700px; margin: 0 auto;">
+        <span class="section-label" style="color: var(--primary);">A Note from the Founder</span>
+        <blockquote style="font-size: 1.5rem; line-height: 1.7; font-weight: 300; font-style: italic; margin: 30px 0;">
+          "I started YOURBRAND because I was tired of choosing between style and comfort, between trends and timelessness.
+          Nude isn't a compromise — it's the ultimate luxury. When everything matches, getting dressed becomes effortless.
+          That's the freedom I wanted to share."
+        </blockquote>
+        <p style="font-size: 1.1rem; color: rgba(255,255,255,0.7);">— Founder, YOURBRAND</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><h3 class="brand-name">YOURBRAND</h3>
+        <p>Nude is the new luxury. Premium neutral clothing made to feel like skin.</p></div>
+      <div class="footer-col"><h4>Shop</h4>
+        <a href="/women">Women</a><a href="/men">Men</a><a href="/unisex">Unisex</a></div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a></div>
+      <div class="footer-col"><h4>Account</h4>
+        <a href="/cart">Your Bag</a><a href="/checkout">Checkout</a><a href="/admin">Admin</a></div>
+    </div>
+    <div class="footer-bottom">© 2025 YOURBRAND. All rights reserved.</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
+  <script>
+    document.querySelectorAll('.brand-name').forEach(el => el.textContent = BRAND.name);
+
+    // Swatch hover effect
+    document.querySelectorAll('.swatch').forEach(s => {
+      s.addEventListener('mouseenter', () => {
+        s.style.transform = 'translateY(-8px) scale(1.02)';
+      });
+      s.addEventListener('mouseleave', () => {
+        s.style.transform = '';
+      });
+    });
+  </script>
+</body>
+</html>

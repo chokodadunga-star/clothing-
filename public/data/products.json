@@ -1,0 +1,401 @@
+[
+  {
+    "id": "PROD-001",
+    "name": "Nude Oversized Cotton Tee",
+    "category": "women",
+    "price": 1299,
+    "originalPrice": 1799,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=800&fit=crop",
+    "description": "A relaxed-fit cotton tee in a soft nude shade. Perfect for layering or wearing solo.",
+    "notes": "100% organic cotton, breathable, unisex cut",
+    "stock": 45,
+    "combo": [
+      {
+        "name": "With shorts",
+        "price": 1800
+      },
+      {
+        "name": "With jeans",
+        "price": 2300
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "PROD-002",
+    "name": "Monochrome Wide-Leg Jumpersuit",
+    "category": "women",
+    "price": 2499,
+    "originalPrice": null,
+    "image": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&h=800&fit=crop",
+    "description": "Wide-leg jumpsuit in a soft nude tone. Velcro neck, easy slip-on.",
+    "notes": "",
+    "stock": 23,
+    "combo": null,
+    "color": "neutral",
+    "featured": true,
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "PROD-003",
+    "name": "Ivory Cropped Knit Crop",
+    "category": "women",
+    "price": 1599,
+    "originalPrice": 1999,
+    "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&h=800&fit=crop",
+    "description": "Cropped knit top in a warm ivory shade. Ribbed at cuffs for a slim fit.",
+    "notes": "Soft wool blend, machine washable",
+    "stock": 67,
+    "combo": [
+      {
+        "name": "With midi skirt",
+        "price": 2600
+      }
+    ],
+    "color": "ivory",
+    "featured": false,
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "PROD-004",
+    "name": "Wall Monostrate Opening",
+    "category": "men",
+    "price": 3299,
+    "originalPrice": 3999,
+    "image": "https://images.unsplash.com/photo-1504701933349-a6c44cf56eb9?w=600&h=800&fit=crop",
+    "description": "Men's wide-leg culottes with a monostrate opening at the front.",
+    "notes": "Falori branding, stretch linen blend, machine wash",
+    "stock": 34,
+    "combo": [
+      {
+        "name": "With crop top",
+        "price": 4500
+      }
+    ],
+    "color": "dark",
+    "featured": true,
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "PROD-005",
+    "name": "Wall Monostrate Opening - Black",
+    "category": "men",
+    "price": 3299,
+    "originalPrice": null,
+    "image": "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&h=800&fit=crop",
+    "description": "Wide-leg culottes with monostrate opening — in black. Versatile dress-up or down.",
+    "notes": "Falori branding, stretch fabric",
+    "stock": 28,
+    "combo": null,
+    "color": "black",
+    "featured": true,
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "PROD-006",
+    "name": "Long-Sleeve Placket-Shirt",
+    "category": "men",
+    "price": 2399,
+    "originalPrice": null,
+    "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&h=800&fit=crop",
+    "description": "Long-sleeve shirt with placket details. Soft texture, spacious fit.",
+    "notes": "Machine washable cotton",
+    "stock": 56,
+    "combo": null,
+    "color": "tar",
+    "featured": false,
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "PROD-007",
+    "name": "Ivory Straight Jeans",
+    "category": "unisex",
+    "price": 2999,
+    "originalPrice": 3499,
+    "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&h=800&fit=crop",
+    "description": "Straight-leg jeans in a subtle ivory shade. High waist, buttery soft denim.",
+    "notes": "95% cotton, 5% spandex, comfortable stretch",
+    "stock": 89,
+    "combo": [
+      {
+        "name": "With crop top",
+        "price": 4500
+      }
+    ],
+    "color": "ivory",
+    "featured": true,
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "PROD-008",
+    "name": "Sun Risk Cap with Brim",
+    "category": "unisex",
+    "price": 1299,
+    "originalPrice": null,
+    "image": "https://images.unsplash.com/photo-1556306535-0f09a5377693?w=600&h=800&fit=crop",
+    "description": "Wide-brim sun protection hat. Lightweight and packable.",
+    "notes": "UV protection, adjustable strap",
+    "stock": 120,
+    "combo": null,
+    "color": "soft",
+    "featured": true,
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "PROD-009",
+    "name": "Beige Cotton Turtleneck",
+    "category": "women",
+    "price": 1499,
+    "originalPrice": null,
+    "image": "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=600&h=800&fit=crop",
+    "description": "Classic turtleneck in a warm beige tone. Soft cotton, easy pull-on.",
+    "notes": "Machine washable, tuck or wear loose",
+    "stock": 72,
+    "combo": [
+      {
+        "name": "With midi skirt",
+        "price": 2600
+      }
+    ],
+    "color": "beige",
+    "featured": false,
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "PROD-010",
+    "name": "Wall Monostrate Opening",
+    "category": "women",
+    "price": 3299,
+    "originalPrice": 3999,
+    "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&h=800&fit=crop",
+    "description": "Women's monostrate culottes. Wide-leg, relaxed and feminine.",
+    "notes": "Falori branding, stretch fabric",
+    "stock": 42,
+    "combo": null,
+    "color": "dark",
+    "featured": true,
+    "createdAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": "PROD-011",
+    "name": "Nude Oversized Tee + White Shorts",
+    "category": "women",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_32.jpg",
+    "description": "Luxury oversized cotton tee paired with crisp white shorts for a minimalist look",
+    "notes": "100% organic cotton tee with tailored white shorts",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With white shorts",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  },
+  {
+    "id": "PROD-012",
+    "name": "Nude Oversized Tee + Black Jeans",
+    "category": "women",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_35.jpg",
+    "description": "Elegant oversized cotton tee with sleek black jeans for a timeless silhouette",
+    "notes": "Soft cotton tee with high-waisted black denim",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With black jeans",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  },
+  {
+    "id": "PROD-013",
+    "name": "Nude Oversized Tee + Beige Culottes",
+    "category": "women",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_38.jpg",
+    "description": "Sophisticated oversized tee with flowing beige culottes for modern elegance",
+    "notes": "Cotton tee with wide-leg beige culottes",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With beige culottes",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  },
+  {
+    "id": "PROD-014",
+    "name": "Nude Oversized Tee + Black Culottes",
+    "category": "women",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_43.jpg",
+    "description": "Chic oversized cotton tee paired with sleek black culottes for a bold contrast",
+    "notes": "Relaxed cotton tee with tailored black culottes",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With black culottes",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  },
+  {
+    "id": "PROD-015",
+    "name": "Nude Oversized Tee + Black Trousers",
+    "category": "unisex",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_45.jpg",
+    "description": "Versatile oversized tee with tailored black trousers for refined minimalism",
+    "notes": "Cotton tee with slim-fit black trousers",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With black trousers",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  },
+  {
+    "id": "PROD-016",
+    "name": "Nude Oversized Tee + Beige Wide-Leg Pants",
+    "category": "unisex",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_09.jpg",
+    "description": "Modern oversized tee with airy beige wide-leg pants for contemporary style",
+    "notes": "Cotton tee with relaxed beige wide-leg pants",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With beige wide-leg pants",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  },
+  {
+    "id": "PROD-017",
+    "name": "Nude Oversized Tee + Beige Straight Pants",
+    "category": "unisex",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_14.jpg",
+    "description": "Elegant oversized tee with classic beige straight pants for timeless appeal",
+    "notes": "Cotton tee with tailored beige straight pants",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With beige straight pants",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  },
+  {
+    "id": "PROD-018",
+    "name": "Nude Oversized Tee + Beige Skinny Pants",
+    "category": "unisex",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_17.jpg",
+    "description": "Refined oversized tee with slim beige skinny pants for modern sophistication",
+    "notes": "Cotton tee with form-fitting beige skinny pants",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With beige skinny pants",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  },
+  {
+    "id": "PROD-019",
+    "name": "Nude Oversized Tee + Black Skinny Pants",
+    "category": "unisex",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_19.jpg",
+    "description": "Bold oversized cotton tee with sleek black skinny pants for edgy minimalism",
+    "notes": "Soft cotton tee with tapered black skinny pants",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With black skinny pants",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  },
+  {
+    "id": "PROD-020",
+    "name": "Nude Oversized Tee + Black Slim Pants",
+    "category": "unisex",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_25.jpg",
+    "description": "Modern oversized tee with sleek black slim pants for refined edge",
+    "notes": "Cotton tee with tapered black slim pants",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With black slim pants",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  },
+  {
+    "id": "PROD-021",
+    "name": "Nude Oversized Tee + Beige Relaxed Pants",
+    "category": "unisex",
+    "price": 499,
+    "originalPrice": 599,
+    "image": "/combos/IMAGE 2026-12-07 17_32_22.jpg",
+    "description": "Effortless oversized tee with relaxed beige pants for understated luxury",
+    "notes": "Cotton tee with loose-fitting beige pants",
+    "stock": 50,
+    "combo": [
+      {
+        "name": "With beige relaxed pants",
+        "price": 499
+      }
+    ],
+    "color": "beige",
+    "featured": true,
+    "createdAt": "2026-12-07T17:48:00Z"
+  }
+]

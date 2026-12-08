@@ -1,0 +1,28 @@
+{
+  "name": "nude-clothing-brand",
+  "version": "1.0.0",
+  "description": "Premium nude/neutral clothing brand — 3D e-commerce site",
+  "main": "app/server.js",
+  "scripts": {
+    "start": "node app/server.js",
+    "dev": "nodemon app/server.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "nude",
+    "clothing",
+    "3d",
+    "premium"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-session": "^1.19.0",
+    "razorpay": "^2.9.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}

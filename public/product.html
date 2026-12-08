@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — YOURBRAND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scanlines"></div>
+
+  <nav>
+    <a class="nav-logo" href="/home"><span>★</span><span class="brand-name">YOURBRAND</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="/women">Women</a>
+      <a href="/men">Men</a>
+      <a href="/unisex">Unisex</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/cart">Bag (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <main class="product-detail-page">
+      <!-- Image gallery -->
+      <div class="product-gallery reveal-card">
+        <img id="mainImage" class="product-image-large" src="" alt="" loading="eager">
+        <div class="product-thumbs" id="thumbStrip"></div>
+      </div>
+
+      <!-- Product info -->
+      <div class="product-detail-info reveal-card">
+        <span class="product-badge" id="productCategory"></span>
+        <h1 class="product-title" id="productName"></h1>
+        <div class="product-price-row" id="priceRow"></div>
+
+        <p class="product-desc" id="productDesc"></p>
+
+        <!-- Combo selection -->
+        <fieldset class="combo-fieldset" id="comboSection" style="display:none;">
+          <legend class="combo-legend">Select combo</legend>
+          <div class="combo-options" id="comboOptions"></div>
+          <p class="combo-note" id="comboNote" style="display:none;"></p>
+        </fieldset>
+
+        <!-- Size selection (placeholder for future) -->
+        <div class="size-select" id="sizeSection" style="display:none;">
+          <label class="size-label">Size</label>
+          <div class="size-buttons" id="sizeButtons"></div>
+          <p class="no-size-warning" id="noSizeWarning" style="display:none;">
+            ⚠️ Please select a size
+          </p>
+        </div>
+
+        <!-- Quantity -->
+        <div class="qty-select">
+          <label class="qty-label">Quantity</label>
+          <div class="qty-stepper" id="qtyStepper">
+            <button type="button" class="qty-btn" id="qtyMinus" aria-label="Decrease">−</button>
+            <input type="number" id="qtyInput" value="1" min="1" max="99" class="qty-input">
+            <button type="button" class="qty-btn" id="qtyPlus" aria-label="Increase">+</button>
+          </div>
+        </div>
+
+        <!-- Stock note -->
+        <p class="stock-note" id="stockNote"></p>
+
+        <!-- Add to cart buttons -->
+        <div class="commerce-buttons">
+          <button class="btn-primary btn-full" id="addAndCheckoutBtn" disabled>Add & Checkout</button>
+        </div>
+
+        <!-- Product notes -->
+        <div class="product-notes-section" id="notesSection" style="display:none;">
+          <h4>Details & Care</h4>
+          <p id="productNotes"></p>
+        </div>
+
+        <!-- Trust signals -->
+        <div class="trust-signals">
+          <div class="trust-item"><span class="trust-icon">✦</span>Free shipping over ₹2,000</div>
+          <div class="trust-item"><span class="trust-icon">✦</span>14-day easy returns</div>
+          <div class="trust-item"><span class="trust-icon">✦</span>Secure Razorpay checkout</div>
+        </div>
+
+    <!-- Related / You may also like -->
+    <section class="section-content" style="padding: 100px 40px;">
+      <span class="section-label">Complete the Look</span>
+      <h2 class="section-title">You May Also Like</h2>
+      <p class="section-sub">Curated pieces that pair beautifully with this one.</p>
+      <div class="featured-grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><h3 class="brand-name">YOURBRAND</h3>
+        <p>Nude is the new luxury. Premium neutral clothing made to feel like skin.</p></div>
+      <div class="footer-col"><h4>Shop</h4>
+        <a href="/women">Women</a><a href="/men">Men</a><a href="/unisex">Unisex</a></div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a></div>
+      <div class="footer-col"><h4>Account</h4>
+        <a href="/cart">Your Bag</a><a href="/checkout">Checkout</a><a href="/admin">Admin</a></div>
+    </div>
+    <div class="footer-bottom">© 2025 YOURBRAND. All rights reserved.</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
+  <script>
+    // ---------- Brand ----------
+    document.querySelectorAll('.brand-name').forEach(el => el.textContent = BRAND.name);
+
+    // ---------- Helpers ----------
+    const qs = (s) => document.querySelector(s);
+    const qsa = (s) => document.querySelectorAll(s);
+    // money() comes from main.js (global)
+
+    // ---------- State ----------
+    let product = null;
+    let selectedCombo = null;   // null = base product, or combo object
+    let selectedSize = null;
+
+    // ---------- Load product ----------
+    async function loadProduct() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      if (!id) return showError('No product ID specified.');
+
+      try {
+        const res = await fetch('/api/products');
+        const data = await res.json();
+        product = (data.products || []).find(p => p.id === id);
+        if (!product) return showError('Product not found.');
+
+        document.title = `${product.name} — ${BRAND.name}`;
+        renderProduct();
+        loadRelated();
+      } catch (e) {
+        showError('Could not load product.');
+      }
+    }
+
+    function showError(msg) {
+      const main = document.querySelector('.product-detail-page');
+      if (main) main.innerHTML = `<div style="padding:100px 40px;text-align:center;color:var(--text-muted);">${msg}</div>`;
+    }
+
+    // ---------- Render ----------
+    function renderProduct() {
+      if (!product) return;
+
+      // Gallery
+      const mainImg = qs('#mainImage');
+      mainImg.src = product.image;
+      mainImg.alt = product.name;
+
+      // Thumbnails (main + combo images if any)
+      const thumbs = qs('#thumbStrip');
+      const images = [product.image];
+      if (product.combo?.length) {
+        product.combo.forEach(c => c.image && images.push(c.image));
+      }
+      // De-dupe
+      const unique = [...new Set(images)];
+      thumbs.innerHTML = unique.map((src, i) => `
+        <img src="${src}" alt="${product.name} view ${i+1}" class="product-thumb ${i===0?'active':''}" data-src="${src}">
+      `).join('');
+      qsa('.product-thumb').forEach(t => t.addEventListener('click', () => {
+        mainImg.src = t.dataset.src;
+        qsa('.product-thumb').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+      }));
+
+      // Info
+      qs('#productCategory').textContent = product.category;
+      qs('#productName').textContent = product.name;
+      qs('#productDesc').textContent = product.description || 'No description available.';
+
+      // Price row
+      updatePriceDisplay();
+
+      // Combos
+      const comboSec = qs('#comboSection');
+      const comboOpts = qs('#comboOptions');
+      if (product.combo && product.combo.length) {
+        comboSec.style.display = 'block';
+        comboOpts.innerHTML = product.combo.map(c => `
+          <label class="combo-option" data-combo='${JSON.stringify(c).replace(/'/g, '&apos;')}'>
+            <input type="radio" name="combo" value="${c.name}">
+            <div class="combo-opt-content">
+              <span class="combo-opt-name">${c.name}</span>
+              <span class="combo-opt-price">${money(c.price)}</span>
+              ${c.originalPrice ? `<span class="combo-opt-original">${money(c.originalPrice)}</span>` : ''}
+            </div>
+            ${c.description ? `<span class="combo-opt-desc">${c.description}</span>` : ''}
+          </label>
+        `).join('');
+
+        qsa('.combo-option').forEach(opt => {
+          opt.addEventListener('click', () => {
+            const c = JSON.parse(opt.dataset.combo.replace(/&apos;/g, "'"));
+            selectCombo(c);
+          });
+        });
+
+        // Default select first combo
+        const first = product.combo[0];
+        if (first) selectCombo(first);
+      } else {
+        comboSec.style.display = 'none';
+        selectedCombo = null;
+      }
+
+      // Size buttons (placeholder - can be extended later)
+      // If product has sizes field in future, show them
+      const sizes = product.sizes || (product.category === 'unisex' ? ['XS','S','M','L','XL'] : ['S','M','L','XL']);
+      const sizeSec = qs('#sizeSection');
+      const sizeBtns = qs('#sizeButtons');
+      if (sizes.length) {
+        sizeSec.style.display = 'block';
+        sizeBtns.innerHTML = sizes.map(s => `
+          <button type="button" class="size-btn" data-size="${s}">${s}</button>
+        `).join('');
+        qsa('.size-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            qsa('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedSize = btn.dataset.size;
+            checkAddToCart();
+          });
+        });
+      } else {
+        sizeSec.style.display = 'none';
+      }
+
+      // Stock note
+      updateStockNote();
+
+      // Notes
+      if (product.notes) {
+        qs('#notesSection').style.display = 'block';
+        qs('#productNotes').textContent = product.notes;
+      }
+
+      // Quantity stepper
+      setupQty();
+
+      // Enable add to cart if we have everything needed
+      checkAddToCart();
+
+      // Re-observe reveal cards
+      qsa('.reveal-card').forEach(el => {
+        el.classList.add('visible');
+      });
+    }
+
+    function selectCombo(c) {
+      selectedCombo = c;
+      updatePriceDisplay();
+      updateStockNote();
+      qs('#comboNote').style.display = 'block';
+      qs('#comboNote').innerHTML = `You save <strong>${money((c.originalPrice || c.price + 300) - c.price)}</strong> vs buying separately.`;
+      qsa('.combo-option').forEach(opt => opt.classList.toggle('active', opt.dataset.combo.includes(c.name)));
+      checkAddToCart();
+    }
+
+    function updatePriceDisplay() {
+      const priceRow = qs('#priceRow');
+      const unitPrice = selectedCombo ? selectedCombo.price : product.price;
+      const original = selectedCombo ? (selectedCombo.originalPrice || null) : product.originalPrice;
+      priceRow.innerHTML = `
+        <span class="price-current" id="unitPrice">${money(unitPrice)}</span>
+        ${original ? `<span class="price-original">${money(original)}</span>` : ''}
+        ${selectedCombo ? `<span class="price-combo-label">(${selectedCombo.name})</span>` : ''}
+      `;
+    }
+
+    function updateStockNote() {
+      const note = qs('#stockNote');
+      const stock = selectedCombo ? (selectedCombo.stock ?? product.stock) : product.stock;
+      if (stock <= 0) {
+        note.textContent = 'Out of stock';
+        note.className = 'stock-note out';
+      } else if (stock <= 5) {
+        note.textContent = `Only ${stock} left in stock`;
+        note.className = 'stock-note low';
+      } else {
+        note.textContent = 'In stock — ships within 24 hours';
+        note.className = 'stock-note ok';
+      }
+    }
+
+    function setupQty() {
+      const input = qs('#qtyInput');
+      const minus = qs('#qtyMinus');
+      const plus = qs('#qtyPlus');
+      const stock = selectedCombo ? (selectedCombo.stock ?? product.stock) : product.stock;
+      input.max = Math.max(1, stock);
+
+      minus.addEventListener('click', () => {
+        const v = parseInt(input.value, 10);
+        if (v > 1) input.value = v - 1;
+      });
+      plus.addEventListener('click', () => {
+        const v = parseInt(input.value, 10);
+        if (v < parseInt(input.max, 10)) input.value = v + 1;
+      });
+      input.addEventListener('change', () => {
+        let v = parseInt(input.value, 10) || 1;
+        const max = parseInt(input.max, 10);
+        if (v > max) v = max;
+        if (v < 1) v = 1;
+        input.value = v;
+      });
+    }
+
+    function checkAddToCart() {
+      const btn = qs('#addAndCheckoutBtn');
+      const stock = selectedCombo ? (selectedCombo.stock ?? product.stock) : product.stock;
+      btn.disabled = !(stock > 0);
+    }
+
+    // ---------- Add to Cart + go to Checkout button ----------
+    qs('#addAndCheckoutBtn').addEventListener('click', async () => {
+      // Check size first
+      if (!selectedSize) {
+        const sizeSection = qs('#sizeSection');
+        const noSizeWarning = qs('#noSizeWarning');
+        sizeSection.classList.add('shake-red');
+        if (noSizeWarning) {
+          noSizeWarning.style.display = 'block';
+          noSizeWarning.style.animation = 'pulse-red 0.8s ease-in-out 3';
+        }
+        setTimeout(() => {
+          sizeSection.classList.remove('shake-red');
+          if (noSizeWarning) noSizeWarning.style.animation = '';
+        }, 1800);
+        return;
+      }
+
+      // Add to cart first
+      const qty = parseInt(qs('#qtyInput').value, 10);
+      const comboName = selectedCombo ? selectedCombo.name : null;
+      const size = selectedSize;
+      const fullCombo = size && comboName ? `${comboName} / ${size}` : (comboName || size || null);
+
+      const ok = await addToCart(product.id, qty, fullCombo);
+      if (ok) {
+        // If cart already has items and we add more, just go to checkout directly
+        window.location.href = '/checkout';
+      }
+    });
+
+    // ---------- Related products ----------
+    async function loadRelated() {
+      try {
+        const res = await fetch('/api/products');
+        const data = await res.json();
+        const related = (data.products || [])
+          .filter(p => p.id !== product.id && p.category === product.category)
+          .slice(0, 4);
+        const grid = qs('#relatedGrid');
+        grid.innerHTML = related.map(p => `
+          <a href="/product?id=${p.id}" class="product-card reveal-card">
+            <img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy">
+            <div class="product-details">
+              <span class="product-category">${p.category}</span>
+              <h3 class="product-name">${p.name}</h3>
+              <div class="product-price">
+                <span class="price-current">${money(p.price)}</span>
+                ${p.originalPrice ? `<span class="price-original">${money(p.originalPrice)}</span>` : ''}
+              </div>
+              ${p.combo ? `<span class="product-notes">🎁 Combo available</span>` : ''}
+            </div>
+          </a>
+        `).join('');
+        grid.querySelectorAll('.reveal-card').forEach(el => el.classList.add('visible'));
+      } catch (e) {
+        // silently ignore
+      }
+    }
+
+    loadProduct();
+  </script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — YOURBRAND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- Razorpay will be loaded dynamically -->
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scanlines"></div>
+
+  <nav>
+    <a class="nav-logo" href="/home"><span>★</span><span class="brand-name">YOURBRAND</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="/women">Women</a>
+      <a href="/men">Men</a>
+      <a href="/unisex">Unisex</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/cart">Bag (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <main class="checkout-page">
+    <div class="checkout-header reveal-card">
+      <span class="section-label">Checkout</span>
+      <h1 class="section-title">Secure Checkout</h1>
+      <p class="section-sub">Enter your details and pay safely with Razorpay.</p>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- Form -->
+      <div class="checkout-form-wrap reveal-card">
+        <form id="checkoutForm" novalidate>
+          <fieldset class="form-section">
+            <legend>Contact Information</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="form-input" required autocomplete="email">
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" class="form-input" required autocomplete="tel" placeholder="+91 XXXXX XXXXX">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Shipping Address</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name <span class="required">*</span></label>
+                <input type="text" id="firstName" name="firstName" class="form-input" required autocomplete="given-name">
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name <span class="required">*</span></label>
+                <input type="text" id="lastName" name="lastName" class="form-input" required autocomplete="family-name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address1">Address Line 1 <span class="required">*</span></label>
+              <input type="text" id="address1" name="address1" class="form-input" required autocomplete="address-line1">
+            </div>
+            <div class="form-group">
+              <label for="address2">Address Line 2</label>
+              <input type="text" id="address2" name="address2" class="form-input" autocomplete="address-line2" placeholder="Apartment, suite, floor (optional)">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City <span class="required">*</span></label>
+                <input type="text" id="city" name="city" class="form-input" required autocomplete="address-level2">
+              </div>
+              <div class="form-group">
+                <label for="state">State <span class="required">*</span></label>
+                <input type="text" id="state" name="state" class="form-input" required autocomplete="address-level1">
+              </div>
+              <div class="form-group">
+                <label for="pincode">PIN Code <span class="required">*</span></label>
+                <input type="text" id="pincode" name="pincode" class="form-input" required autocomplete="postal-code" pattern="[0-9]{6}" maxlength="6">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="country">Country <span class="required">*</span></label>
+              <select id="country" name="country" class="form-input" required autocomplete="country">
+                <option value="IN" selected>India</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Payment</legend>
+            <div class="payment-methods">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="razorpay" checked>
+                <div class="payment-option-content">
+                  <span class="payment-icon">💳</span>
+                  <span>Razorpay (Card / UPI / Netbanking / Wallet)</span>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="cod">
+                <div class="payment-option-content">
+                  <span class="payment-icon">💵</span>
+                  <span>Cash on Delivery <small>(₹50 extra)</small></span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-primary btn-full" id="placeOrderBtn" disabled>
+            <span class="btn-text">Place Order</span>
+            <span class="btn-loading" style="display:none;">Processing...</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Order Summary Sidebar -->
+      <aside class="checkout-summary reveal-card">
+        <h3 class="summary-title">Order Summary</h3>
+        <div class="checkout-items" id="checkoutItems"></div>
+
+        <div class="summary-lines">
+          <div class="summary-line"><span>Subtotal</span><span id="coSubtotal">₹0</span></div>
+          <div class="summary-line"><span>Shipping</span><span id="coShipping">—</span></div>
+          <div class="summary-line"><span>Tax (GST 18%)</span><span id="coTax">—</span></div>
+          <div class="summary-line" id="coPromoRow" style="display:none;"><span id="coPromoLabel">Promo</span><span id="coPromoDiscount" style="color:var(--success);">−₹0</span></div>
+          <div class="summary-line" id="coCodRow" style="display:none;"><span>COD Fee</span><span id="coCodFee">₹50</span></div>
+          <hr class="summary-divider">
+          <div class="summary-line total"><span>Total Payable</span><span id="coTotal">₹0</span></div>
+        </div>
+
+        <p class="secure-note">🔒 Secured by Razorpay • 128-bit SSL Encryption</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><h3 class="brand-name">YOURBRAND</h3>
+        <p>Nude is the new luxury. Premium neutral clothing made to feel like skin.</p></div>
+      <div class="footer-col"><h4>Shop</h4>
+        <a href="/women">Women</a><a href="/men">Men</a><a href="/unisex">Unisex</a></div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a></div>
+      <div class="footer-col"><h4>Account</h4>
+        <a href="/cart">Your Bag</a><a href="/checkout">Checkout</a><a href="/admin">Admin</a></div>
+    </div>
+    <div class="footer-bottom">© 2025 YOURBRAND. All rights reserved.</div>
+  </footer>
+
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
+  <script>
+    document.querySelectorAll('.brand-name').forEach(el => el.textContent = BRAND.name);
+
+    // money() comes from main.js (global)
+
+    let cartItems = [];
+    let razorpayLoaded = false;
+    let promoCode = null;
+    const PROMOS = {
+      'WELCOME10': { type: 'percent', value: 10, min: 1000 },
+      'FIRSTORDER': { type: 'flat', value: 200, min: 500 },
+      'NUDENOW': { type: 'percent', value: 15, min: 3000 }
+    };
+
+    // Promo applied on the cart page carries into checkout (same tab)
+    try { promoCode = sessionStorage.getItem('promoCode'); } catch (e) { promoCode = null; }
+    if (promoCode && !PROMOS[promoCode]) promoCode = null;
+
+    // Load Razorpay script dynamically
+    function loadRazorpay() {
+      return new Promise((resolve, reject) => {
+        if (window.Razorpay) return resolve();
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        script.onload = () => { razorpayLoaded = true; resolve(); };
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function loadCheckout() {
+      try {
+        cartItems = await getCartItems();
+        if (!cartItems.length) {
+          window.location.href = '/cart';
+          return;
+        }
+        renderSummary();
+        setupForm();
+        await loadRazorpay();
+        document.getElementById('placeOrderBtn').disabled = false;
+      } catch (e) {
+        console.error(e);
+        showToast('Could not load checkout.');
+      }
+    }
+
+    function renderSummary() {
+      const container = document.getElementById('checkoutItems');
+      container.innerHTML = cartItems.map(item => `
+        <div class="checkout-item">
+          <img src="${item.image}" alt="${item.name}" class="checkout-item-image">
+          <div class="checkout-item-details">
+            <div class="checkout-item-name">${item.name}${item.combo ? ' — ' + item.combo : ''}</div>
+            <div class="checkout-item-qty">Qty: ${item.quantity}</div>
+            <div class="checkout-item-price">${money(item.unitPrice)} each</div>
+          </div>
+          <div class="checkout-item-total">${money(item.lineTotal)}</div>
+        </div>
+      `).join('');
+      recalc();
+    }
+
+    function recalc() {
+      const subtotal = cartItems.reduce((s, i) => s + i.lineTotal, 0);
+      const shipping = subtotal >= 2000 ? 0 : 100;
+      const tax = Math.round(subtotal * 0.18);
+      const isCod = document.querySelector('input[name="paymentMethod"]:checked')?.value === 'cod';
+      const codFee = isCod ? 50 : 0;
+      let discount = 0;
+      const promo = promoCode ? PROMOS[promoCode] : null;
+      if (promo && subtotal >= promo.min) {
+        discount = promo.type === 'percent' ? Math.round(subtotal * promo.value / 100) : promo.value;
+      }
+      const total = subtotal + shipping + tax - discount + codFee;
+
+      document.getElementById('coSubtotal').textContent = money(subtotal);
+      document.getElementById('coShipping').textContent = shipping === 0 ? 'Free' : money(shipping);
+      document.getElementById('coTax').textContent = money(tax);
+      document.getElementById('coPromoRow').style.display = discount > 0 ? 'flex' : 'none';
+      if (discount > 0) {
+        document.getElementById('coPromoLabel').textContent = 'Promo (' + promoCode + ')';
+        document.getElementById('coPromoDiscount').textContent = '−' + money(discount);
+      }
+      document.getElementById('coCodRow').style.display = isCod ? 'flex' : 'none';
+      document.getElementById('coTotal').textContent = money(total);
+    }
+
+    function setupForm() {
+      const form = document.getElementById('checkoutForm');
+      const btn = document.getElementById('placeOrderBtn');
+      const btnText = btn.querySelector('.btn-text');
+      const btnLoading = btn.querySelector('.btn-loading');
+
+      // COD toggle recalc
+      document.querySelectorAll('input[name="paymentMethod"]').forEach(r => {
+        r.addEventListener('change', recalc);
+      });
+
+      // Validation on input
+      form.querySelectorAll('input[required], select[required]').forEach(input => {
+        input.addEventListener('input', () => validateForm());
+        input.addEventListener('change', () => validateForm());
+      });
+
+      function validateForm() {
+        const required = form.querySelectorAll('input[required], select[required]');
+        let valid = true;
+        required.forEach(input => {
+          if (!input.value.trim()) valid = false;
+          if (input.type === 'email' && input.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) valid = false;
+          if (input.id === 'pincode' && input.value && !/^\d{6}$/.test(input.value)) valid = false;
+          if (input.id === 'phone' && input.value && !/^[\d\s+\-]{10,}$/.test(input.value)) valid = false;
+        });
+        btn.disabled = !valid;
+      }
+
+      // Submit
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (btn.disabled) return;
+
+        const isCod = document.querySelector('input[name="paymentMethod"]:checked').value === 'cod';
+
+        // Collect form data
+        const formData = new FormData(form);
+        const orderData = {
+          email: formData.get('email'),
+          phone: formData.get('phone'),
+          firstName: formData.get('firstName'),
+          lastName: formData.get('lastName'),
+          address1: formData.get('address1'),
+          address2: formData.get('address2'),
+          city: formData.get('city'),
+          state: formData.get('state'),
+          pincode: formData.get('pincode'),
+          country: formData.get('country'),
+          paymentMethod: isCod ? 'cod' : 'razorpay',
+          promoCode: promoCode || null,
+          items: cartItems.map(i => ({
+            productId: i.productId,
+            name: i.name,
+            combo: i.combo,
+            unitPrice: i.unitPrice,
+            quantity: i.quantity,
+            lineTotal: i.lineTotal
+          }))
+        };
+
+        btnText.style.display = 'none';
+        btnLoading.style.display = 'inline';
+        btn.disabled = true;
+
+        try {
+          if (isCod) {
+            // Create order directly for COD
+            await createOrder(orderData);
+          } else {
+            // Razorpay flow
+            await startRazorpayPayment(orderData);
+          }
+        } catch (err) {
+          console.error(err);
+          showToast(err.message || 'Something went wrong. Please try again.');
+          btnText.style.display = 'inline';
+          btnLoading.style.display = 'none';
+          btn.disabled = false;
+        }
+      });
+    }
+
+    async function createOrder(orderData) {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData)
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || 'Order failed');
+      await clearCart();
+      try { sessionStorage.removeItem('promoCode'); } catch (e) {}
+      showToast('Order placed successfully!');
+      setTimeout(() => window.location.href = `/order-confirmation?id=${data.order.id}`, 1000);
+    }
+
+    async function startRazorpayPayment(orderData) {
+      // 1. Create Razorpay order on server
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: calculateTotal() })
+      });
+      const orderDataRzp = await orderRes.json();
+      if (!orderDataRzp.success) throw new Error(orderDataRzp.error || 'Payment init failed');
+
+      // 2. Demo mode (no real Razorpay keys yet): simulate a successful payment
+      if (orderDataRzp.demo) {
+        try {
+          const verifyRes = await fetch('/api/verify-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              razorpay_order_id: orderDataRzp.order_id,
+              razorpay_payment_id: 'pay_demo_' + Date.now(),
+              razorpay_signature: 'demo',
+              orderData
+            })
+          });
+          const verifyData = await verifyRes.json();
+          if (!verifyData.success) throw new Error(verifyData.error || 'Verification failed');
+          await clearCart();
+          try { sessionStorage.removeItem('promoCode'); } catch (e) {}
+          showToast('Demo payment successful! Order placed.');
+          setTimeout(() => window.location.href = `/order-confirmation?id=${verifyData.order.id}`, 1000);
+        } catch (e) {
+          showToast('Demo payment failed. Please contact support.');
+          console.error(e);
+        }
+        return;
+      }
+
+      // 3. Open Razorpay checkout
+      const options = {
+        key: orderDataRzp.key_id, // from server (env)
+        amount: orderDataRzp.amount, // in paise
+        currency: 'INR',
+        name: BRAND.name,
+        description: 'Order from ' + BRAND.name,
+        order_id: orderDataRzp.order_id,
+        handler: async (response) => {
+          // 3. Verify payment on server
+          try {
+            const verifyRes = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                orderData
+              })
+            });
+            const verifyData = await verifyRes.json();
+            if (!verifyData.success) throw new Error(verifyData.error || 'Payment verification failed');
+            await clearCart();
+            try { sessionStorage.removeItem('promoCode'); } catch (e) {}
+            showToast('Payment successful! Order placed.');
+            setTimeout(() => window.location.href = `/order-confirmation?id=${verifyData.order.id}`, 1000);
+          } catch (e) {
+            showToast('Payment verification failed. Please contact support.');
+            console.error(e);
+          }
+        },
+        prefill: {
+          name: orderData.firstName + ' ' + orderData.lastName,
+          email: orderData.email,
+          contact: orderData.phone
+        },
+        theme: { color: '#b8957e' },
+        modal: { ondismiss: () => {
+          // User closed modal
+          document.getElementById('placeOrderBtn').querySelector('.btn-text').style.display = 'inline';
+          document.getElementById('placeOrderBtn').querySelector('.btn-loading').style.display = 'none';
+          document.getElementById('placeOrderBtn').disabled = false;
+        }}
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', (response) => {
+        showToast('Payment failed: ' + (response.error.description || 'Please try again'));
+        document.getElementById('placeOrderBtn').querySelector('.btn-text').style.display = 'inline';
+        document.getElementById('placeOrderBtn').querySelector('.btn-loading').style.display = 'none';
+        document.getElementById('placeOrderBtn').disabled = false;
+      });
+      rzp.open();
+    }
+
+    function calculateTotal() {
+      const subtotal = cartItems.reduce((s, i) => s + i.lineTotal, 0);
+      const shipping = subtotal >= 2000 ? 0 : 100;
+      const tax = Math.round(subtotal * 0.18);
+      const isCod = document.querySelector('input[name="paymentMethod"]:checked')?.value === 'cod';
+      const codFee = isCod ? 50 : 0;
+      let discount = 0;
+      const promo = promoCode ? PROMOS[promoCode] : null;
+      if (promo && subtotal >= promo.min) {
+        discount = promo.type === 'percent' ? Math.round(subtotal * promo.value / 100) : promo.value;
+      }
+      return subtotal + shipping + tax - discount + codFee;
+    }
+
+    loadCheckout();
+  </script>
+</body>
+</html>

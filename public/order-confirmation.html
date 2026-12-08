@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — YOURBRAND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scanlines"></div>
+
+  <nav>
+    <a class="nav-logo" href="/home"><span>★</span><span class="brand-name">YOURBRAND</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="/women">Women</a>
+      <a href="/men">Men</a>
+      <a href="/unisex">Unisex</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/cart">Bag (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="category-hero" style="min-height: 55vh;">
+      <span class="section-label" style="color: var(--success);">✓ Thank You</span>
+      <h1 class="section-title">Order Confirmed</h1>
+      <p class="section-sub" id="confirmSub">Your order is being prepared. A confirmation has been sent to your email.</p>
+    </section>
+
+    <section class="section-content">
+      <div class="confirm-card reveal-card" style="max-width: 720px; margin: 0 auto; background: var(--bg-darker); border: 1px solid var(--border); border-radius: 16px; padding: 40px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Order ID</p>
+            <h3 id="orderId" style="font-size: 1.3rem; margin-top: 6px;">—</h3>
+          </div>
+          <div style="text-align: right;">
+            <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Total Paid</p>
+            <h3 id="orderTotal" style="font-size: 1.3rem; margin-top: 6px;">—</h3>
+          </div>
+        </div>
+
+        <div id="orderItems" style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px;"></div>
+
+        <div id="orderAddress" style="padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;"></div>
+
+        <div style="margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="/home" class="btn-primary">Continue Shopping</a>
+          <a href="/contact" class="btn-outline">Need Help?</a>
+        </div>
+      </div>
+
+      <div class="reveal-card" style="max-width: 720px; margin: 40px auto 0; text-align: center; color: var(--text-muted); font-size: 0.95rem;">
+        <p>📦 You'll receive tracking details by email &amp; SMS once your order ships (2–5 business days).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><h3 class="brand-name">YOURBRAND</h3>
+        <p>Nude is the new luxury. Premium neutral clothing made to feel like skin.</p></div>
+      <div class="footer-col"><h4>Shop</h4>
+        <a href="/women">Women</a><a href="/men">Men</a><a href="/unisex">Unisex</a></div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a></div>
+      <div class="footer-col"><h4>Account</h4>
+        <a href="/cart">Your Bag</a><a href="/checkout">Checkout</a><a href="/admin">Admin</a></div>
+    </div>
+    <div class="footer-bottom">© 2025 YOURBRAND. All rights reserved.</div>
+  </footer>
+
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
+  <script>
+    document.querySelectorAll('.brand-name').forEach(el => el.textContent = BRAND.name);
+
+    // money() comes from main.js (global)
+
+    async function loadConfirmation() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      if (!id) return;
+
+      try {
+        const res = await fetch('/api/orders');
+        const data = await res.json();
+        const order = (data.orders || []).find(o => o.id === id);
+        if (!order) {
+          document.getElementById('confirmSub').textContent = 'We could not find this order — check your email for confirmation.';
+          return;
+        }
+
+        document.getElementById('orderId').textContent = order.id;
+        document.getElementById('orderTotal').textContent = money(order.total);
+
+        const items = document.getElementById('orderItems');
+        items.innerHTML = (order.items || []).map(i => `
+          <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 0.95rem;">
+            <span>${i.name}${i.combo ? ' — ' + i.combo : ''} × ${i.quantity}</span>
+            <span style="font-weight: 600; white-space: nowrap;">${money(i.lineTotal)}</span>
+          </div>
+        `).join('') || '<p style="color: var(--text-muted);">No item details available.</p>';
+
+        const c = order.customer || {};
+        const addr = [c.address1, c.address2, c.city, c.state, c.pincode, c.country].filter(Boolean).join(', ');
+        if (addr) {
+          document.getElementById('orderAddress').innerHTML =
+            `<strong style="color: var(--text);">Shipping to:</strong> ${c.firstName || ''} ${c.lastName || ''}<br>${addr}<br>${c.email || ''} · ${c.phone || ''}`;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    loadConfirmation();
+  </script>
+</body>
+</html>

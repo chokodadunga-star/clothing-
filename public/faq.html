@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ — YOURBRAND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scanlines"></div>
+
+  <nav>
+    <a class="nav-logo" href="/home"><span>★</span><span class="brand-name">YOURBRAND</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="/women">Women</a>
+      <a href="/men">Men</a>
+      <a href="/unisex">Unisex</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/cart">Bag (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="category-hero" style="min-height: 50vh;">
+      <span class="section-label">Help Center</span>
+      <h1 class="section-title">Frequently Asked Questions</h1>
+      <p class="section-sub">Quick answers to common questions. Can't find what you need? <a href="/contact" style="color: var(--primary); text-decoration: underline;">Contact us</a>.</p>
+    </section>
+
+    <section class="section-content">
+      <div class="faq-categories" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px;">
+        <button class="faq-tab active" data-category="all">All</button>
+        <button class="faq-tab" data-category="orders">Orders</button>
+        <button class="faq-tab" data-category="shipping">Shipping</button>
+        <button class="faq-tab" data-category="returns">Returns</button>
+        <button class="faq-tab" data-category="sizing">Sizing</button>
+        <button class="faq-tab" data-category="payments">Payments</button>
+        <button class="faq-tab" data-category="account">Account</button>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <!-- FAQ items rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Still need help? -->
+    <section class="section-content reveal-card" style="text-align: center; background: var(--bg-darker);">
+      <span class="section-label">Still Need Help?</span>
+      <h2 class="section-title">Can't Find Your Answer?</h2>
+      <p class="section-sub" style="max-width: 500px; margin: 0 auto 30px;">
+        Our team is here to help. Reach out and we'll get back to you within 24 hours.
+      </p>
+      <a href="/contact" class="btn-primary">Contact Support</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><h3 class="brand-name">YOURBRAND</h3>
+        <p>Nude is the new luxury. Premium neutral clothing made to feel like skin.</p></div>
+      <div class="footer-col"><h4>Shop</h4>
+        <a href="/women">Women</a><a href="/men">Men</a><a href="/unisex">Unisex</a></div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a></div>
+      <div class="footer-col"><h4>Account</h4>
+        <a href="/cart">Your Bag</a><a href="/checkout">Checkout</a><a href="/admin">Admin</a></div>
+    </div>
+    <div class="footer-bottom">© 2025 YOURBRAND. All rights reserved.</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
+  <script>
+    document.querySelectorAll('.brand-name').forEach(el => el.textContent = BRAND.name);
+
+    // FAQ Data
+    const faqs = [
+      // Orders
+      { category: 'orders', q: 'How do I place an order?', a: 'Browse our collection, select your items (choose combo and size if applicable), add to bag, and proceed to checkout. You can pay via Razorpay (card, UPI, netbanking, wallet) or Cash on Delivery.' },
+      { category: 'orders', q: 'Can I modify or cancel my order after placing it?', a: 'You can cancel within 1 hour of placing the order from your account or by emailing us. Once shipped, orders cannot be cancelled but can be returned within 14 days.' },
+      { category: 'orders', q: 'Do I need an account to order?', a: 'No, you can checkout as a guest. Creating an account lets you track orders, save addresses, and access order history.' },
+      { category: 'orders', q: 'How do I track my order?', a: 'Once shipped, you\'ll receive an email/SMS with a tracking link. You can also track from your account if you have one.' },
+      { category: 'orders', q: 'What if I receive a damaged or wrong item?', a: 'Email us at hello@yourbrand.in within 48 hours with photos. We\'ll arrange a replacement or full refund at no cost to you.' },
+
+      // Shipping
+      { category: 'shipping', q: 'What are the shipping charges?', a: 'Free shipping on orders over ₹2,000. Below that, a flat ₹100 shipping fee applies across India.' },
+      { category: 'shipping', q: 'How long does delivery take?', a: '2–5 business days for most metro cities, 4–7 days for other locations. You\'ll get a tracking number once shipped.' },
+      { category: 'shipping', q: 'Do you ship internationally?', a: 'Currently we only ship within India. International shipping is coming soon — subscribe to our newsletter for updates.' },
+      { category: 'shipping', q: 'Can I change my delivery address after ordering?', a: 'Yes, if the order hasn\'t shipped yet. Contact us immediately with your order ID and new address.' },
+      { category: 'shipping', q: 'What if I\'m not home during delivery?', a: 'Our courier will attempt delivery 2–3 times. If unsuccessful, the package returns to us and we\'ll contact you to reschedule or refund.' },
+
+      // Returns
+      { category: 'returns', q: 'What is your return policy?', a: '14-day easy returns from delivery date. Items must be unworn, unwashed, with original tags and packaging. Sale items are final sale.' },
+      { category: 'returns', q: 'How do I initiate a return?', a: 'Go to your order history or email hello@yourbrand.in with your order ID. We\'ll send a prepaid return label and pickup instructions.' },
+      { category: 'returns', q: 'How long do refunds take?', a: 'Refunds are processed within 5–7 business days of receiving the returned item. Razorpay refunds go back to the original payment method; COD refunds via bank transfer.' },
+      { category: 'returns', q: 'Can I exchange for a different size?', a: 'Yes! Initiate a return and place a new order for the correct size. We\'ll expedite the new order once we receive your return.' },
+      { category: 'returns', q: 'Are there any return fees?', a: 'First return per order is free. Subsequent returns from the same order incur a ₹99 pickup fee.' },
+
+      // Sizing
+      { category: 'sizing', q: 'How do I know my size?', a: 'Each product page has a size guide with measurements. Measure a well-fitting garment you own and compare. When in between sizes, we recommend sizing up for a relaxed fit.' },
+      { category: 'sizing', q: 'Do your clothes run true to size?', a: 'Our pieces are designed with a relaxed, comfortable fit. Refer to the size chart on each product page for exact measurements.' },
+      { category: 'sizing', q: 'What if the size doesn\'t fit?', a: 'Free exchange for a different size within 14 days. Just initiate a return and reorder.' },
+      { category: 'sizing', q: 'Do you offer custom sizing?', a: 'Not currently. Our core range covers XS–XL. We\'re exploring made-to-measure for future collections.' },
+
+      // Payments
+      { category: 'payments', q: 'What payment methods do you accept?', a: 'Razorpay: Credit/Debit cards, UPI (Google Pay, PhonePe, Paytm, BHIM), Netbanking, Wallets. Plus Cash on Delivery (₹50 extra).' },
+      { category: 'payments', q: 'Is my payment information secure?', a: 'Yes. All payments are processed by Razorpay, a PCI-DSS Level 1 certified gateway. We never store your card details.' },
+      { category: 'payments', q: 'Can I pay in installments?', a: 'Yes, Razorpay offers EMI options on select credit cards at checkout. No-cost EMI available on orders above ₹5,000 with partner banks.' },
+      { category: 'payments', q: 'Why was my payment declined?', a: 'Common reasons: insufficient funds, incorrect card details, bank security block, or UPI daily limit reached. Try a different method or contact your bank.' },
+      { category: 'payments', q: 'Do you offer gift cards?', a: 'Digital gift cards coming soon! For now, you can share a product link or email us for a custom gift note.' },
+
+      // Account
+      { category: 'account', q: 'How do I create an account?', a: 'Click "Account" in the navigation or go to checkout and choose "Create account" after ordering. You\'ll set a password via email.' },
+      { category: 'account', q: 'I forgot my password.', a: 'Use the "Forgot password" link on the login page. You\'ll receive a reset link via email.' },
+      { category: 'account', q: 'How do I update my address or phone?', a: 'Log into your account and go to "Addresses" or "Profile" to edit your details.' },
+      { category: 'account', q: 'Can I delete my account?', a: 'Yes, email us at hello@yourbrand.in from your registered email. We\'ll process deletion within 30 days per our privacy policy.' },
+      { category: 'account', q: 'Do you have a loyalty program?', a: 'Not yet, but we\'re building one! Subscribe to our newsletter to be the first to know.' },
+    ];
+
+    // Render FAQ
+    const list = document.getElementById('faqList');
+    const tabs = document.querySelectorAll('.faq-tab');
+
+    function renderFAQ(category) {
+      const filtered = category === 'all' ? faqs : faqs.filter(f => f.category === category);
+      list.innerHTML = filtered.map(faq => `
+        <details class="faq-item reveal-card" data-category="${faq.category}">
+          <summary class="faq-question">${faq.q}</summary>
+          <div class="faq-answer">${faq.a}</div>
+        </details>
+      `).join('');
+      // Auto-open first item in each category for better UX
+      list.querySelectorAll('details').forEach((d, i) => {
+        if (i === 0) d.open = true;
+      });
+    }
+
+    renderFAQ('all');
+
+    // Tab filtering
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderFAQ(tab.dataset.category);
+      });
+    });
+
+    // Smooth open/close animation for details
+    list.addEventListener('toggle', (e) => {
+      const details = e.target;
+      if (details.open) {
+        details.style.maxHeight = 'none';
+      }
+    });
+  </script>
+  <style>
+    .faq-tabs { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+    .faq-tab { padding: 10px 20px; background: var(--bg-darker); border: 1px solid var(--border); border-radius: 30px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease; }
+    .faq-tab:hover, .faq-tab.active { background: var(--primary); color: var(--text-dark); border-color: var(--primary); }
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg); }
+    .faq-question { padding: 20px 24px; font-weight: 600; font-size: 1rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .faq-question::-webkit-details-marker { display: none; }
+    .faq-question::after { content: '+'; font-size: 1.25rem; font-weight: 700; color: var(--primary); transition: transform 0.2s ease; }
+    details[open] .faq-question::after { transform: rotate(45deg); }
+    .faq-answer { padding: 0 24px 24px; color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</body>
+</html>

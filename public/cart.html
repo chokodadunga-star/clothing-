@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Bag — YOURBRAND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scanlines"></div>
+
+  <nav>
+    <a class="nav-logo" href="/home"><span>★</span><span class="brand-name">YOURBRAND</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="/women">Women</a>
+      <a href="/men">Men</a>
+      <a href="/unisex">Unisex</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/cart">Bag (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <main class="cart-page">
+    <div class="cart-header reveal-card">
+      <span class="section-label">Checkout</span>
+      <h1 class="section-title">Your Bag</h1>
+      <p class="section-sub" id="cartSubtitle">Review your items and proceed to secure checkout.</p>
+    </div>
+
+    <div class="cart-layout">
+      <!-- Cart items (left) -->
+      <div class="cart-items" id="cartItems">
+        <div class="cart-loading">Loading your bag...</div>
+      </div>
+
+      <!-- Summary / Promo / Continue (right) -->
+      <aside class="cart-summary reveal-card" id="cartSummary" style="display:none;">
+        <h3 class="summary-title">Order Summary</h3>
+        <div class="summary-lines">
+          <div class="summary-line"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+          <div class="summary-line"><span>Shipping</span><span id="shipping">—</span></div>
+          <div class="summary-line"><span>Tax (GST)</span><span id="tax">—</span></div>
+          <hr class="summary-divider">
+          <div class="summary-line total"><span>Total</span><span id="total">₹0</span></div>
+        </div>
+
+        <div class="promo-section">
+          <label class="promo-label">Promo code</label>
+          <div class="promo-input-group">
+            <input type="text" id="promoInput" class="form-input" placeholder="Enter code">
+            <button type="button" class="btn-secondary" id="promoApply" style="padding:0 20px;">Apply</button>
+          </div>
+          <p class="promo-note" id="promoNote" style="display:none;"></p>
+        </div>
+
+        <p class="shipping-note">Free shipping on orders over ₹2,000</p>
+
+        <a href="/checkout" class="btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</a>
+
+        <p class="continue-shopping"><a href="/unisex">← Continue Shopping</a></p>
+      </aside>
+    </div>
+
+    <!-- Empty state -->
+    <div class="cart-empty reveal-card" id="cartEmpty" style="display:none; text-align:center; padding:100px 40px;">
+      <span style="font-size:4rem;">🛍️</span>
+      <h2 style="margin:20px 0 10px;">Your bag is empty</h2>
+      <p style="color:var(--text-muted); margin-bottom:30px;">Looks like you haven't added anything yet.</p>
+      <a href="/unisex" class="btn-primary">Start Shopping</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><h3 class="brand-name">YOURBRAND</h3>
+        <p>Nude is the new luxury. Premium neutral clothing made to feel like skin.</p></div>
+      <div class="footer-col"><h4>Shop</h4>
+        <a href="/women">Women</a><a href="/men">Men</a><a href="/unisex">Unisex</a></div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a></div>
+      <div class="footer-col"><h4>Account</h4>
+        <a href="/cart">Your Bag</a><a href="/checkout">Checkout</a><a href="/admin">Admin</a></div>
+    </div>
+    <div class="footer-bottom">© 2025 YOURBRAND. All rights reserved.</div>
+  </footer>
+
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
+  <script>
+    document.querySelectorAll('.brand-name').forEach(el => el.textContent = BRAND.name);
+
+    // money() comes from main.js (global)
+
+    // Promo codes (demo)
+    const PROMOS = {
+      'WELCOME10': { type: 'percent', value: 10, min: 1000 },
+      'FIRSTORDER': { type: 'flat', value: 200, min: 500 },
+      'NUDENOW': { type: 'percent', value: 15, min: 3000 }
+    };
+
+    let appliedPromo = null;
+    let cartItems = [];
+
+    async function loadCart() {
+      try {
+        cartItems = await getCartItems();
+        renderCart();
+      } catch (e) {
+        document.getElementById('cartItems').innerHTML =
+          '<p style="text-align:center;color:var(--text-muted);">Could not load cart.</p>';
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const summary = document.getElementById('cartSummary');
+      const empty = document.getElementById('cartEmpty');
+      const subtitle = document.getElementById('cartSubtitle');
+
+      if (!cartItems.length) {
+        container.innerHTML = '';
+        summary.style.display = 'none';
+        empty.style.display = 'block';
+        subtitle.textContent = 'Your bag is currently empty.';
+        return;
+      }
+
+      empty.style.display = 'none';
+      summary.style.display = 'block';
+      subtitle.textContent = `${cartItems.length} item${cartItems.length!==1?'s':''} in your bag.`;
+
+      container.innerHTML = cartItems.map(item => `
+        <article class="cart-item reveal-card" data-id="${item.productId}" data-combo="${item.combo || ''}">
+          <img class="cart-item-image" src="${item.image}" alt="${item.name}" loading="lazy">
+          <div class="cart-item-details">
+            <h3 class="cart-item-name">${item.name}</h3>
+            ${item.combo ? `<span class="cart-item-combo">${item.combo}</span>` : ''}
+            <div class="cart-item-price">${money(item.unitPrice)}</div>
+          </div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" data-action="minus" aria-label="Decrease">−</button>
+            <input type="number" class="qty-input" value="${item.quantity}" min="1" max="99" readonly>
+            <button class="qty-btn" data-action="plus" aria-label="Increase">+</button>
+          </div>
+          <div class="cart-item-line-total">${money(item.lineTotal)}</div>
+          <button class="cart-item-remove" aria-label="Remove">✕</button>
+        </article>
+      `).join('');
+
+      // Bind events
+      container.querySelectorAll('.cart-item').forEach(itemEl => {
+        const id = itemEl.dataset.id;
+        const combo = itemEl.dataset.combo || null;
+        const input = itemEl.querySelector('.qty-input');
+        const findItem = () => cartItems.find(i => i.productId === id && (i.combo || '') === combo);
+
+        itemEl.querySelector('[data-action="minus"]').addEventListener('click', () => {
+          const item = findItem();
+          if (item && item.quantity > 1) {
+            item.quantity--;
+            input.value = item.quantity;
+            updateCartQty(id, combo, item.quantity);
+            recalc();
+          }
+        });
+
+        itemEl.querySelector('[data-action="plus"]').addEventListener('click', () => {
+          const item = findItem();
+          if (item && item.quantity < 99) {
+            item.quantity++;
+            input.value = item.quantity;
+            updateCartQty(id, combo, item.quantity);
+            recalc();
+          }
+        });
+
+        itemEl.querySelector('.cart-item-remove').addEventListener('click', async () => {
+          await removeCartItem(id, combo);
+          showToast('Removed from bag');
+          loadCart();
+        });
+      });
+
+      recalc();
+    }
+
+    function recalc() {
+      const subtotal = cartItems.reduce((s, i) => s + i.lineTotal, 0);
+      const shipping = subtotal >= 2000 ? 0 : 100;
+      const tax = Math.round(subtotal * 0.18); // 18% GST
+      let discount = 0;
+
+      if (appliedPromo) {
+        const p = PROMOS[appliedPromo];
+        if (p.type === 'percent') {
+          discount = Math.round(subtotal * p.value / 100);
+        } else {
+          discount = p.value;
+        }
+        if (subtotal < p.min) discount = 0;
+      }
+
+      const total = subtotal + shipping + tax - discount;
+
+      document.getElementById('subtotal').textContent = money(subtotal);
+      document.getElementById('shipping').textContent = shipping === 0 ? 'Free' : money(shipping);
+      document.getElementById('tax').textContent = money(tax);
+      document.getElementById('total').textContent = money(total);
+    }
+
+    // Promo code
+    document.getElementById('promoApply').addEventListener('click', () => {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const note = document.getElementById('promoNote');
+      if (!code) return;
+
+      if (PROMOS[code]) {
+        const p = PROMOS[code];
+        const subtotal = cartItems.reduce((s, i) => s + i.lineTotal, 0);
+        if (subtotal < p.min) {
+          note.textContent = `Minimum order ₹${p.min.toLocaleString('en-IN')} for this code.`;
+          note.style.color = 'var(--error)';
+        } else {
+          appliedPromo = code;
+          try { sessionStorage.setItem('promoCode', code); } catch (e) { /* private mode */ }
+          note.textContent = `✓ "${code}" applied! ${p.type==='percent'?p.value+'% off':money(p.value)+' off'}`;
+          note.style.color = 'var(--success)';
+          document.getElementById('promoInput').disabled = true;
+          document.getElementById('promoApply').disabled = true;
+          document.getElementById('promoApply').textContent = 'Applied';
+        }
+      } else {
+        note.textContent = 'Invalid promo code.';
+        note.style.color = 'var(--error)';
+      }
+      note.style.display = 'block';
+      recalc();
+    });
+
+    // Checkout button - just navigates, order created on checkout page
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (!cartItems.length) return;
+    });
+
+    loadCart();
+  </script>
+</body>
+</html>

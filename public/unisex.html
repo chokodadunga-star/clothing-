@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unisex — YOURBRAND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scanlines"></div>
+
+  <nav>
+    <a class="nav-logo" href="/home"><span>★</span><span class="brand-name">YOURBRAND</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a href="/women">Women</a>
+      <a href="/men">Men</a>
+      <a href="/unisex">Unisex</a>
+      <a href="/about">About</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-cta" href="/cart">Bag (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <section class="category-hero">
+    <span class="section-label">Collection</span>
+    <h1 class="section-title" id="pageTitle">Unisex</h1>
+    <p class="section-sub" id="pageSub">Shared silhouettes for every body. The most versatile pieces in the nude spectrum.</p>
+  </section>
+
+  <div class="shop-details">
+    <aside class="shop-filters">
+      <div class="filter-section">
+        <h4 class="filter-title">Sort</h4>
+        <select class="form-input" id="sortSelect">
+          <option value="newest">Newest</option>
+          <option value="price-low">Price: Low → High</option>
+          <option value="price-high">Price: High → Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+      <div class="filter-section">
+        <h4 class="filter-title">Only show</h4>
+        <label class="filter-option"><input type="checkbox" id="filterCombo"> Combos available</label>
+        <label class="filter-option"><input type="checkbox" id="filterSale"> On sale</label>
+      </div>
+      <div class="filter-section">
+        <h4 class="filter-title">Max price</h4>
+        <input type="range" id="priceRange" min="500" max="5000" step="100" value="5000" style="width: 100%;">
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); margin-top:8px;">
+          <span>₹500</span><span id="priceRangeLabel">₹5,000</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="shop-results" id="productGrid"></div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><h3 class="brand-name">YOURBRAND</h3>
+        <p>Nude is the new luxury. Premium neutral clothing made to feel like skin.</p></div>
+      <div class="footer-col"><h4>Shop</h4>
+        <a href="/women">Women</a><a href="/men">Men</a><a href="/unisex">Unisex</a></div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="/about">About</a><a href="/contact">Contact</a><a href="/faq">FAQ</a></div>
+      <div class="footer-col"><h4>Account</h4>
+        <a href="/cart">Your Bag</a><a href="/checkout">Checkout</a><a href="/admin">Admin</a></div>
+    </div>
+    <div class="footer-bottom">© 2025 YOURBRAND. All rights reserved.</div>
+  </footer>
+
+  <script src="/cart.js"></script>
+  <script src="/main.js"></script>
+  <script>
+    const CATEGORY = 'unisex';
+    document.getElementById('pageTitle').textContent =
+      CATEGORY.charAt(0).toUpperCase() + CATEGORY.slice(1);
+    document.querySelectorAll('.brand-name').forEach(el => el.textContent = BRAND.name);
+
+    let allProducts = [];
+
+    async function loadProducts() {
+      try {
+        const res = await fetch('/api/products');
+        const data = await res.json();
+        allProducts = (data.products || []).filter(p => p.category === CATEGORY);
+        render();
+      } catch (e) {
+        document.getElementById('productGrid').innerHTML =
+          '<p style="grid-column:1/-1;text-align:center;">Could not load products. Is the server running?</p>';
+      }
+    }
+
+    function render() {
+      const grid = document.getElementById('productGrid');
+      let list = [...allProducts];
+
+      if (document.getElementById('filterCombo').checked) list = list.filter(p => p.combo && p.combo.length);
+      if (document.getElementById('filterSale').checked) list = list.filter(p => p.originalPrice);
+      const maxPrice = parseInt(document.getElementById('priceRange').value, 10);
+      list = list.filter(p => p.price <= maxPrice);
+
+      const sort = document.getElementById('sortSelect').value;
+      if (sort === 'price-low') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-high') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+
+      if (!list.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">No products match these filters.</p>';
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <a href="/product?id=${p.id}" class="product-card reveal-card">
+          <img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy">
+          <div class="product-details">
+            <span class="product-category">${p.color || p.category}</span>
+            <h3 class="product-name">${p.name}</h3>
+            <div class="product-price">
+              <span class="price-current">${money(p.price)}</span>
+              ${p.originalPrice ? `<span class="price-original">${money(p.originalPrice)}</span>` : ''}
+            </div>
+            ${p.combo ? `<span class="product-notes">🎁 Combo available</span>` : ''}
+          </div>
+        </a>
+      `).join('');
+      grid.querySelectorAll('.reveal-card').forEach(el => el.classList.add('visible'));
+    }
+
+    ['sortSelect', 'filterCombo', 'filterSale', 'priceRange'].forEach(id =>
+      document.getElementById(id).addEventListener('input', () => {
+        document.getElementById('priceRangeLabel').textContent =
+          '₹' + parseInt(document.getElementById('priceRange').value, 10).toLocaleString('en-IN');
+        render();
+      })
+    );
+
+    loadProducts();
+  </script>
+</body>
+</html>

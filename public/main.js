@@ -1,13 +1,13 @@
 // ★ MAIN.JS — shared across all pages
 // 3D hero (Three.js), smooth scroll camera, reveals, nav, scroll progress,
-// cart badge — everything the reference site had, in nude-brand colors.
+// cart badge — everything the reference site had, in neutral-brand colors.
 
 /* =====================================================
    ★ BRAND CONFIG — edit these to rebrand everything
    ===================================================== */
 const BRAND = {
   name: 'YOURBRAND',          // ★ REPLACE with your brand name
-  tagline: 'Nude Is The New Luxury',
+  tagline: 'Neutral Is The New Luxury',
   whatsapp: '+91 00000 00000' // ★ REPLACE with your number
 };
 
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // =====================================================
-  // ★ HERO 3D NETWORK (Three.js) — nude-tone particles
+  // ★ HERO 3D NETWORK (Three.js) — neutral-tone particles
   //    Same connected-particle network as the reference,
   //    tinted warm. Only runs if a #hero-canvas exists.
   // =====================================================

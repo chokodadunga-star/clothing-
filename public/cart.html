@@ -44,7 +44,6 @@
         <div class="summary-lines">
           <div class="summary-line"><span>Subtotal</span><span id="subtotal">₹0</span></div>
           <div class="summary-line"><span>Shipping</span><span id="shipping">—</span></div>
-          <div class="summary-line"><span>Tax (GST)</span><span id="tax">—</span></div>
           <hr class="summary-divider">
           <div class="summary-line total"><span>Total</span><span id="total">₹0</span></div>
         </div>
@@ -192,7 +191,6 @@
     function recalc() {
       const subtotal = cartItems.reduce((s, i) => s + i.lineTotal, 0);
       const shipping = subtotal >= 2000 ? 0 : 100;
-      const tax = Math.round(subtotal * 0.18); // 18% GST
       let discount = 0;
 
       if (appliedPromo) {
@@ -205,11 +203,10 @@
         if (subtotal < p.min) discount = 0;
       }
 
-      const total = subtotal + shipping + tax - discount;
+      const total = subtotal + shipping - discount;
 
       document.getElementById('subtotal').textContent = money(subtotal);
       document.getElementById('shipping').textContent = shipping === 0 ? 'Free' : money(shipping);
-      document.getElementById('tax').textContent = money(tax);
       document.getElementById('total').textContent = money(total);
     }
 

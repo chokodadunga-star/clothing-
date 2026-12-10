@@ -32,7 +32,7 @@
       <p class="section-sub">Quick answers to common questions. Can't find what you need? <a href="/contact" style="color: var(--primary); text-decoration: underline;">Contact us</a>.</p>
     </section>
 
-    <section class="section-content">
+    <section class="faq-section reveal-card" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
       <div class="faq-categories" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px;">
         <button class="faq-tab active" data-category="all">All</button>
         <button class="faq-tab" data-category="orders">Orders</button>
@@ -49,7 +49,7 @@
     </section>
 
     <!-- Still need help? -->
-    <section class="section-content reveal-card" style="text-align: center; background: var(--bg-darker);">
+    <section class="help-section reveal-card" style="text-align: center; background: var(--bg-darker); max-width: 900px; margin: 60px auto 80px; padding: 60px 20px; border-radius: 20px;">
       <span class="section-label">Still Need Help?</span>
       <h2 class="section-title">Can't Find Your Answer?</h2>
       <p class="section-sub" style="max-width: 500px; margin: 0 auto 30px;">
@@ -121,6 +121,22 @@
       { category: 'account', q: 'How do I update my address or phone?', a: 'Log into your account and go to "Addresses" or "Profile" to edit your details.' },
       { category: 'account', q: 'Can I delete my account?', a: 'Yes, email us at hello@yourbrand.in from your registered email. We\'ll process deletion within 30 days per our privacy policy.' },
       { category: 'account', q: 'Do you have a loyalty program?', a: 'Not yet, but we\'re building one! Subscribe to our newsletter to be the first to know.' },
+
+      // Pricing & Tax (NEW)
+      { category: 'payments', q: 'Are there any hidden taxes or GST charges?', a: 'No. The price you see is the price you pay — we\'ve removed all 18% GST/tax from our pricing. No surprises at checkout.' },
+      { category: 'payments', q: 'Why are your prices lower than other brands?', a: 'We sell directly to you without middlemen, and we\'ve eliminated GST from our pricing. You get premium quality at a fair, transparent price.' },
+
+      // Quantity & Cart Features (NEW)
+      { category: 'orders', q: 'Can I change item quantities in my bag or at checkout?', a: 'Yes! Use the +/− buttons on the Bag page or Checkout page to adjust quantities instantly. The line total and order summary update in real-time.' },
+      { category: 'orders', q: 'How do I remove an item from my order?', a: 'Click the ✕ button next to any item in your Bag or on the Checkout page. The item is removed immediately and your total updates automatically.' },
+
+      // Categories (NEW)
+      { category: 'sizing', q: 'What happened to the Women\'s category?', a: 'We\'ve streamlined our collection into Men and Unisex categories. All previous Women\'s items are now in Unisex with the same great fits and prices.' },
+      { category: 'sizing', q: 'Are Unisex items true to size for everyone?', a: 'Our Unisex pieces are designed with a relaxed, oversized fit that works across genders. Check the size chart on each product page for exact measurements.' },
+
+      // Razorpay (NEW)
+      { category: 'payments', q: 'What is Razorpay and is it safe?', a: 'Razorpay is India\'s leading payment gateway (PCI-DSS Level 1 certified). It powers secure payments via cards, UPI, netbanking, and wallets. Your card details are never stored by us.' },
+      { category: 'payments', q: 'My Razorpay payment failed but money was deducted. What now?', a: 'This is usually a temporary bank hold that reverses within 3–5 business days. If it doesn\'t, contact us with your order ID and we\'ll investigate with Razorpay.' },
     ];
 
     // Render FAQ

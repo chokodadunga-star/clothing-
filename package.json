@@ -1,7 +1,7 @@
 {
-  "name": "nude-clothing-brand",
+  "name": "neutral-clothing-brand",
   "version": "1.0.0",
-  "description": "Premium nude/neutral clothing brand — 3D e-commerce site",
+  "description": "Premium neutral clothing brand — 3D e-commerce site",
   "main": "app/server.js",
   "scripts": {
     "start": "node app/server.js",
@@ -9,7 +9,6 @@
   },
   "keywords": [
     "ecommerce",
-    "nude",
     "clothing",
     "3d",
     "premium"

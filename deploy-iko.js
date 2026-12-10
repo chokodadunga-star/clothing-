@@ -2,7 +2,7 @@
 /**
  * iko.run static site deployer
  * ---------------------------------------------------------------
- * Deploy this nude-clothing-brand static site to iko.run without
+ * Deploy this neutral-clothing-brand static site to iko.run without
  * an account or API key, using an Ed25519 keypair per the
  * instructions at https://iko.run.
  *

@@ -1,8 +1,8 @@
 services:
   - type: web
-    name: nude-clothing-brand
+    name: neutral-clothing-brand
     runtime: node
-    repo: https://github.com/YOUR_USERNAME/YOUR_REPO
+    repo: https://github.com/chokodadunga-star/clothing-
     branch: main
     buildCommand: npm ci
     startCommand: node app/server.js
@@ -21,12 +21,11 @@ services:
         sync: false
       - key: RAZORPAY_KEY_SECRET
         sync: false
+      - key: DATA_DIR
+        value: /data
     autoDeploy: true
     healthCheckPath: /
     disk:
       name: data
       mountPath: /data
       sizeGB: 1
-    envVars:
-      - key: DATA_DIR
-        value: /data

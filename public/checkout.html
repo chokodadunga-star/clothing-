@@ -233,11 +233,10 @@
           const item = findItem();
           if (item && item.quantity > 1) {
             item.quantity--;
-            item.lineTotal = item.unitPrice * item.quantity; // Update local lineTotal
-            input.value = item.quantity;
-            lineTotalEl.textContent = money(item.lineTotal); // Update display immediately
+            item.lineTotal = item.unitPrice * item.quantity;
             await updateCartQty(id, combo, item.quantity);
-            recalc();
+            cartItems = await getCartItems();
+            renderSummary();
           }
         });
 
@@ -245,11 +244,10 @@
           const item = findItem();
           if (item && item.quantity < 99) {
             item.quantity++;
-            item.lineTotal = item.unitPrice * item.quantity; // Update local lineTotal
-            input.value = item.quantity;
-            lineTotalEl.textContent = money(item.lineTotal); // Update display immediately
+            item.lineTotal = item.unitPrice * item.quantity;
             await updateCartQty(id, combo, item.quantity);
-            recalc();
+            cartItems = await getCartItems();
+            renderSummary();
           }
         });
 

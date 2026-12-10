@@ -158,23 +158,23 @@
         const input = itemEl.querySelector('.qty-input');
         const findItem = () => cartItems.find(i => i.productId === id && (i.combo || '') === combo);
 
-        itemEl.querySelector('[data-action="minus"]').addEventListener('click', () => {
+        itemEl.querySelector('[data-action="minus"]').addEventListener('click', async () => {
           const item = findItem();
           if (item && item.quantity > 1) {
             item.quantity--;
-            input.value = item.quantity;
-            updateCartQty(id, combo, item.quantity);
-            recalc();
+            await updateCartQty(id, combo, item.quantity);
+            cartItems = await getCartItems();
+            renderCart();
           }
         });
 
-        itemEl.querySelector('[data-action="plus"]').addEventListener('click', () => {
+        itemEl.querySelector('[data-action="plus"]').addEventListener('click', async () => {
           const item = findItem();
           if (item && item.quantity < 99) {
             item.quantity++;
-            input.value = item.quantity;
-            updateCartQty(id, combo, item.quantity);
-            recalc();
+            await updateCartQty(id, combo, item.quantity);
+            cartItems = await getCartItems();
+            renderCart();
           }
         });
 

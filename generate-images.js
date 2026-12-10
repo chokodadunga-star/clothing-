@@ -153,13 +153,13 @@ async function generateWithDalle(productId, customPrompt) {
   const response = await openai.images.generate({
     model: 'dall-e-3',
     prompt: fullPrompt,
-    negative_prompt: BRAND.negativePrompt,
+//     negative_prompt: BRAND.negativePrompt,
     size: '1024x1024',
     quality: 'hd',
     n: 1,
-    response_format: 'b64_json',
+//     response_format: 'b64_json',
   });
-  return Buffer.from(response.data[0].b64_json, 'base64');
+  const imgRes = await fetch(response.data[0].url); return Buffer.from(await imgRes.arrayBuffer());
 }
 
 // ============================================================

@@ -17,9 +17,13 @@
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
     "express": "^4.19.2",
     "express-session": "^1.19.0",
-    "razorpay": "^2.9.4"
+    "openai": "^7.72.0",
+    "razorpay": "^2.9.4",
+    "replicate": "^1.4.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "nodemon": "^3.0.3"

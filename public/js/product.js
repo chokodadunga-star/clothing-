@@ -1,4 +1,4 @@
-import { $, $$, calm, esc, openDialog, pageData, store, toast } from './core.js';
+import { $, $$, calm, esc, openDialog, pageData, toast } from './core.js';
 import { cart, openCart } from './cart.js';
 
 /* ---------- Photo gallery: swipe, arrows, small photos, hover zoom ---------- */
@@ -190,6 +190,14 @@ function lightbox() {
 export function initProduct(root, { quick = false } = {}) {
   const product = quick ? pageData('quick-data', root) : pageData('product-data');
   const form = $('[data-buy]', root);
+  if (!form) {
+    // No price yet, so there is nothing to choose. Photos and sharing still work.
+    const want = new URLSearchParams(location.search).get('color');
+    const colour = product.colors.find((c) => c.slug === want) || product.colors[0];
+    initGallery($('[data-gallery]', root), { zoom: quick ? null : lightbox() }).show(colour.images, { redraw: false });
+    if (!quick) initExtras(root, product);
+    return;
+  }
   const gallery = initGallery($('[data-gallery]', root), { zoom: quick ? null : lightbox() });
   const group = $('[data-size-group]', form);
   const error = $('[data-size-error]', form);
@@ -300,6 +308,11 @@ export function initProduct(root, { quick = false } = {}) {
     document.body.classList.toggle('bar-on', on);
   }, { rootMargin: '-60px 0px 0px' }).observe($('.buy__row', form));
 
+  initExtras(root, product);
+}
+
+/** Sharing and sorting reviews. */
+function initExtras(root, product) {
   $('[data-share]', root).addEventListener('click', async () => {
     const link = { title: product.title, url: location.href };
     try {
@@ -315,5 +328,4 @@ export function initProduct(root, { quick = false } = {}) {
     const rank = { new: (a, b) => b.dataset.at.localeCompare(a.dataset.at), high: (a, b) => b.dataset.stars - a.dataset.stars, low: (a, b) => a.dataset.stars - b.dataset.stars };
     list.append(...$$('.review', list).sort(rank[e.target.value]));
   });
-  store.set('last', product.url);
 }

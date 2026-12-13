@@ -1,10 +1,11 @@
 import { $, $$, pageData } from './core.js';
 import { initCart, initCartPage } from './cart.js';
 import { initAccount, initForms } from './forms.js';
-import { initCards, initDialogs, initFrame, initHero, initRail, initRecent, initSearch, initWishlistPage, wish } from './ui.js';
+import { initCards, initDialogs, initFrame, initHero, initMenus, initRail, initRecent, initSearch, initWishlistPage, wish } from './ui.js';
 
 initDialogs();
 initFrame();
+initMenus();
 initCart();
 initCards();
 initSearch();

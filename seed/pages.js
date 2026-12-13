@@ -48,11 +48,11 @@ Tell us within {{returnDays}} days of delivery. After that we can’t accept a r
 ## What you can send back
 - Pieces you have not worn, washed or altered
 - Pieces with their tags still attached
-- Complete sets, with every part included
+- Complete combos and packs, with every piece included
 
 ## What you can’t send back
 - Pieces stitched or altered to your own measurements, unless they arrived faulty
-- Pieces with stains, make-up, perfume or damage that happened after delivery
+- Pieces with stains, strong smells or damage that happened after delivery
 
 ## Wrong, damaged or faulty pieces
 Tell us within 48 hours of delivery and send clear photos of the piece and the parcel. A short video of you opening the parcel helps us settle it faster. We send a replacement or refund you in full, and you pay nothing for sending it back.
@@ -156,7 +156,7 @@ We confirm every complaint within 48 hours and settle it within one month.
 You must be 18 or older, or order with the help of a parent or guardian. Please give your real name, a phone number that works and a complete address, so that your order can reach you.
 
 ## Our clothes
-We try to show every piece as it really looks. Screens show colours differently, and work done by hand is never exactly the same twice. Measurements can differ by about half an inch. Please check the size guide before you order.
+We try to show every piece as it really looks. Screens show colours differently, and prints, checks and washes vary a little from piece to piece. Measurements can differ by about half an inch. Please check the size guide before you order.
 
 ## Prices and payment
 Our Pricing page explains prices, delivery charges and ways to pay. An order paid online is confirmed once your payment goes through.
@@ -239,7 +239,7 @@ If a parcel is lost on the way, we send it again or refund you in full. If it lo
       title: 'About us',
       group: 'help',
       updated,
-      body: `{{brand}} sells ready-to-wear clothing online and delivers across India.
+      body: `{{brand}} sells men’s clothing online and delivers across India.
 
 Use this page to tell people who you are: where the clothes are made, how you choose fabrics and what you care about. Two or three honest paragraphs are enough.`,
     },

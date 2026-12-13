@@ -202,9 +202,13 @@ function settingsView(title, text, sections) {
     s.fields.length > 0 && h('div', { class: 'grid' }, s.fields.map((f) => field(f, s.at ? s.at.split('.').reduce((o, k) => o[k], draft) : draft, changed))))), bar];
 }
 
-const collectionOptions = () => D.settings.collections.map((c) => [c.handle, c.title]);
+const byHandle = (h) => D.settings.collections.find((c) => c.handle === h);
+/** "Topwear > Shirts > Oxford shirts", so similar names can be told apart. */
+const pathName = (c) => (c.parent && byHandle(c.parent) ? `${pathName(byHandle(c.parent))} > ${c.title}` : c.title);
+const collectionOptions = () => D.settings.collections.map((c) => [c.handle, pathName(c)]);
+const parentOptions = () => [['', 'Nothing, it stands alone'], ...D.settings.collections.filter((c) => c.rule === 'category').map((c) => [c.handle, pathName(c)])];
 const pic = (hint) => ({ key: 'image', label: 'Picture', type: 'image', hint });
-const linkTo = { key: 'link', label: 'Opens this link', hint: 'Example: /collections/gowns' };
+const linkTo = { key: 'link', label: 'Opens this link', hint: 'Example: /collections/shirts' };
 
 /* ---------- Screens ---------- */
 
@@ -236,7 +240,7 @@ const views = {
     ];
   },
 
-  products: () => (editing ? productEditor(editing) : productList()),
+  products: () => (bulk ? bulkScreen() : editing ? productEditor(editing) : productList()),
   orders: () => orderList(),
 
   messages() {
@@ -294,9 +298,9 @@ const views = {
     { title: 'Brand', at: 'brand', fields: [{ key: 'name', label: 'Shop name' }, { key: 'tagline', label: 'Short line about the shop', hint: 'Shown in Google results and browser tabs.' }, { key: 'description', label: 'Description for Google', wide: true }, { key: 'logo', label: 'Logo', type: 'image', hint: 'Optional. Without one, the round mark and shop name are shown.' }] },
     { title: 'Contact', at: 'contact', fields: [{ key: 'legalName', label: 'Registered business name' }, { key: 'email', label: 'Email', type: 'email' }, { key: 'phone', label: 'Phone', type: 'tel' }, { key: 'whatsapp', label: 'WhatsApp number', type: 'tel', hint: 'With country code, like 919876543210.' }, { key: 'hours', label: 'Opening hours' }, { key: 'gstin', label: 'GSTIN' }, { key: 'grievanceOfficer', label: 'Grievance officer', hint: 'Indian e-commerce rules ask online shops to name one.' }, { key: 'address', label: 'Address', type: 'area', rows: 3 }] },
     { title: 'Social pages', at: 'social', fields: ['instagram', 'facebook', 'youtube', 'pinterest'].map((k) => ({ key: k, label: k[0].toUpperCase() + k.slice(1), placeholder: 'https://' })) },
-    { title: 'Menu', fields: [{ key: 'menu', type: 'list', one: 'menu link', blank: { label: 'New link', link: '/collections/all' }, fields: [{ key: 'label', label: 'Words' }, linkTo] }] },
-    { title: 'Collections', text: 'Products join a category when you tick it on the product. Label and price collections fill themselves.', fields: [{ key: 'collections', type: 'list', one: 'collection', blank: { handle: '', title: 'New collection', description: '', image: '', rule: 'category', value: '' }, fields: [{ key: 'title', label: 'Name' }, { key: 'handle', label: 'Link name', hint: 'Small letters and dashes. Leave empty to make one from the name.' }, { key: 'rule', label: 'Filled by', type: 'select', options: () => [['category', 'Products I tick'], ['tag', 'A label'], ['maxPrice', 'Price up to'], ['all', 'Every product']] }, { key: 'value', label: 'Label or price', hint: 'Only for the label and price choices.' }, { key: 'description', label: 'Line under the heading', wide: true }, pic('About 600 by 760 pixels.')] }] },
-    { title: 'Size guide', text: 'Check these against your own clothes. The first number also shows on the size buttons.', at: 'sizeGuide', fields: [{ key: 'note', label: 'Note', wide: true }, { key: 'columns', label: 'Columns', type: 'lines', one: 'column' }, { key: 'rows', label: 'Sizes', type: 'list', one: 'size', blank: { size: '', values: ['', '', ''] }, fields: [{ key: 'size', label: 'Size' }, { key: 'values', label: 'Measurements, in column order', type: 'lines', one: 'number' }] }] },
+    { title: 'Menu', text: 'A link to a category shows the categories inside it as a dropdown, so you only list the main ones here.', fields: [{ key: 'menu', type: 'list', one: 'menu link', blank: { label: 'New link', link: '/collections/all' }, fields: [{ key: 'label', label: 'Words' }, linkTo] }] },
+    { title: 'Collections', text: 'Put a category inside another to build the menu: Oxford shirts inside Shirts, Shirts inside Topwear. A category also shows everything inside it.', fields: [{ key: 'collections', type: 'list', one: 'collection', blank: { handle: '', title: 'New collection', parent: '', description: '', image: '', rule: 'category', value: '' }, fields: [{ key: 'title', label: 'Name' }, { key: 'parent', label: 'Inside', type: 'select', options: parentOptions }, { key: 'rule', label: 'Filled by', type: 'select', options: () => [['category', 'Products I tick'], ['tag', 'A label'], ['maxPrice', 'Price up to'], ['all', 'Every product']] }, { key: 'value', label: 'Label or price', hint: 'For ticked products, leave empty, or type another link name to show its products here too.' }, { key: 'handle', label: 'Link name', hint: 'Small letters and dashes. Leave empty to make one from the name.' }, { key: 'description', label: 'Line under the heading' }, pic('About 600 by 760 pixels.')] }] },
+    { title: 'Size guide', text: 'Check these against your own clothes. The first number in each row also shows on the size buttons. Write “32 / M” when one row covers two names.', at: 'sizeGuide', fields: [{ key: 'note', label: 'Note', wide: true }, { key: 'tables', type: 'list', one: 'table', blank: { title: 'New table', collection: '', columns: ['Chest'], rows: [] }, fields: [{ key: 'title', label: 'Name' }, { key: 'collection', label: 'Used for', type: 'select', options: parentOptions }, { key: 'columns', label: 'Columns', type: 'lines', one: 'column' }, { key: 'rows', label: 'Sizes', type: 'list', one: 'size', blank: { size: '', values: ['', '', ''] }, fields: [{ key: 'size', label: 'Size' }, { key: 'values', label: 'Measurements, in column order', type: 'lines', one: 'number' }] }] }] },
     { title: 'Reviews', at: 'reviews', fields: [{ key: 'needApproval', label: 'Let me read reviews before they show', type: 'toggle', wide: true }] },
   ]),
 
@@ -320,43 +324,94 @@ const passwordBox = () => h('section', { class: 'box' }, h('h2', {}, 'Admin pass
 
 /* ---------- Products ---------- */
 
-const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL', 'Free Size'];
-const blankProduct = () => ({ title: '', price: '', compareAt: '', status: 'active', categories: [], tags: ['new'], sizes: ['S', 'M', 'L', 'XL'], colors: [{ name: '', hex: '#2b2a8f', images: [], stock: {} }], description: '', details: ['Fabric', 'Work', 'In the set', 'Length', 'Care', 'Model'].map((label) => ({ label, value: '' })) });
-const cover = (p) => p.colors.find((c) => c.images.length)?.images[0] || `/art/product/${p.id}.svg?c=${(p.colors[0]?.hex || '#2b2a8f').slice(1)}`;
+const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL', '28', '30', '32', '34', '36', '38', '40', '42', 'Free Size'];
+const blankProduct = () => ({ title: '', price: '', compareAt: '', status: 'active', categories: [], tags: ['new'], sizes: ['S', 'M', 'L', 'XL', 'XXL'], colors: [{ name: '', hex: '#2b2a8f', images: [], stock: {} }], description: '', details: ['Fabric', 'Fit', 'Neck or collar', 'In the pack', 'Care', 'Model'].map((label) => ({ label, value: '' })) });
+const cover = (p) => p.colors.find((c) => c.images.length)?.images[0] || `/art/product/${p.id}.svg?g=${D.sketches[p.id] || 'tee'}&c=${(p.colors[0]?.hex || '#25335f').slice(1)}`;
 const stockOf = (p) => p.colors.reduce((t, c) => t + p.sizes.reduce((n, s) => n + (c.stock[s] || 0), 0), 0);
 let find = '';
+let inGroup = '';
+let only = 'all';
+let showing = 60;
+const familyOf = (h) => [h, ...D.settings.collections.filter((c) => c.parent === h && c.rule === 'category').flatMap((c) => familyOf(c.handle))];
 
 function productList() {
   const samples = D.products.filter((p) => p.sample).length;
   const rows = h('div', { class: 'prods' });
-  const price = (p, key, label) => h('input', { type: 'number', min: 0, step: 'any', value: p[key] ?? '', 'aria-label': `${label} of ${p.title}`, onchange: async (e) => {
+  const total = h('p', { class: 'hint', role: 'status' });
+  let list = [];
+  const set = { price: '', compareAt: '', stock: '' };
+  const more = h('button', { type: 'button', class: 'btn btn--plain', onclick: () => { showing += 60; draw(); } });
+  const many = h('button', { type: 'button', class: 'btn', 'data-many': true, onclick: async () => {
+    const what = [set.price !== '' && `price ${money(Number(set.price))}`, set.compareAt !== '' && `old price ${money(Number(set.compareAt))}`, set.stock !== '' && `${set.stock} in stock for every size`].filter(Boolean);
+    if (!what.length) { note('Type a price or stock first.', true); return; }
+    if (!(await ask(`Change ${list.length} products?`, `This sets ${what.join(', ')} on every product in the list below.`, `Change ${list.length}`))) return;
+    many.disabled = true;
+    try {
+      const r = await api('products/many', { ids: list.map((p) => p.id), ...set });
+      const fresh = new Map(r.products.map((p) => [p.id, p]));
+      D.products = D.products.map((p) => fresh.get(p.id) || p);
+      D.checklist = r.checklist;
+      note(`${r.products.length} products changed`);
+      render();
+    } catch (err) { note(err.message, true); many.disabled = false; }
+  } });
+  const choose = (label, value, options, change) => h('label', {}, label, h('select', { onchange: (e) => { change(e.target.value); showing = 60; draw(); } }, options.map(([v, t]) => h('option', { value: v, selected: v === value }, t))));
+  const groups = [['', 'All categories'], ...D.settings.collections.filter((c) => c.rule === 'category' && !c.value).map((c) => [c.handle, pathName(c)])];
+  const price = (p, key, label) => h('input', { type: 'number', min: 0, step: 'any', value: p[key] || '', 'aria-label': `${label} of ${p.title}`, onchange: async (e) => {
     try {
       const r = await api('products', { ...p, [key]: e.target.value === '' ? null : Number(e.target.value) });
       D.products[D.products.findIndex((x) => x.id === p.id)] = r.product;
       D.checklist = r.checklist;
       note(`${p.title} saved`);
       draw();
-    } catch (err) { note(err.message, true); e.target.value = p[key] ?? ''; }
+    } catch (err) { note(err.message, true); e.target.value = p[key] || ''; }
   } });
   const draw = () => {
-    const list = D.products.filter((p) => p.title.toLowerCase().includes(find.toLowerCase()));
-    rows.replaceChildren(...(list.length ? list.map((p) => {
+    const family = inGroup ? familyOf(inGroup) : null;
+    const test = { all: () => true, noprice: (p) => !(p.price > 0), sale: (p) => p.price > 0 && p.status !== 'draft', hidden: (p) => p.status === 'draft' }[only];
+    list = D.products.filter((p) => p.title.toLowerCase().includes(find.toLowerCase()) && test(p) && (!family || p.categories.some((c) => family.includes(c))));
+    many.textContent = `Change ${list.length} ${list.length === 1 ? 'product' : 'products'}`;
+    many.disabled = !list.length;
+    total.textContent = `${list.length} of ${D.products.length} products`;
+    more.hidden = list.length <= showing;
+    more.textContent = `Show ${Math.min(60, list.length - showing)} more`;
+    rows.replaceChildren(...(list.length ? list.slice(0, showing).map((p) => {
       const n = p.colors.reduce((t, c) => t + c.images.length, 0);
       return h('article', {}, h('img', { src: cover(p), alt: '', loading: 'lazy' }),
         h('div', { class: 'prods__name' }, h('button', { type: 'button', class: 'text', onclick: () => { editing = structuredClone(p); render(); } }, p.title), h('span', {}, [p.sample && 'Sample', p.status === 'draft' && 'Hidden', `${p.colors.length} ${p.colors.length === 1 ? 'colour' : 'colours'}`, `${n} ${n === 1 ? 'photo' : 'photos'}`, `${stockOf(p)} in stock`].filter(Boolean).join(', '))),
         h('label', {}, 'Price ₹', price(p, 'price', 'Price')), h('label', {}, 'Was ₹', price(p, 'compareAt', 'Old price')),
         h('button', { type: 'button', class: 'btn btn--plain', onclick: () => { editing = structuredClone(p); render(); } }, 'Edit'));
-    }) : [empty(find ? 'No product has that name.' : 'No products yet. Add your first one.')]));
+    }) : [empty(D.products.length ? 'No product matches. Change the search or the lists above.' : 'No products yet. Add your first one.')]));
   };
   draw();
   return [
-    head('Products', `${D.products.length} in total. Change a price here, or press Edit for photos, colours, sizes and stock.`, h('button', { type: 'button', class: 'btn', onclick: () => { editing = blankProduct(); render(); } }, icon('plus'), 'Add a product')),
+    head('Products', `${D.products.length} in total. Change a price here, or press Edit for photos, colours, sizes and stock.`, h('button', { type: 'button', class: 'btn btn--plain', onclick: () => { bulk = { rows: null }; render(); } }, 'Add many at once'), h('button', { type: 'button', class: 'btn', onclick: () => { editing = blankProduct(); render(); } }, icon('plus'), 'Add a product')),
     samples > 0 && h('div', { class: 'tip' }, h('p', {}, `${samples} of these are samples, with made-up prices and drawn pictures.`), h('button', { type: 'button', class: 'btn btn--plain', onclick: async () => {
       if (!(await ask('Remove all samples?', `This deletes ${samples} sample products. Your own products stay.`, 'Remove samples'))) return;
       try { D = await api('samples/delete', {}); note('Samples removed'); render(); } catch (err) { note(err.message, true); }
     } }, 'Remove all samples')),
-    h('input', { type: 'search', class: 'find', placeholder: 'Find a product', 'aria-label': 'Find a product', value: find, oninput: (e) => { find = e.target.value; draw(); } }), rows,
+    h('section', { class: 'box' }, h('div', { class: 'inline' },
+      h('label', {}, 'Find a product', h('input', { type: 'search', value: find, oninput: (e) => { find = e.target.value; showing = 60; draw(); } })),
+      choose('Category', inGroup, groups, (v) => { inGroup = v; }),
+      choose('Show', only, [['all', 'Everything'], ['noprice', 'No price yet'], ['sale', 'On sale'], ['hidden', 'Hidden']], (v) => { only = v; })),
+    h('details', { class: 'many' }, h('summary', {}, 'Set price and stock for everything in this list'), h('div', { class: 'inline' },
+      ...[['price', 'Price ₹'], ['compareAt', 'Was ₹'], ['stock', 'Stock per size']].map(([k, label]) => h('label', {}, label, h('input', { type: 'number', min: 0, 'data-set': k, oninput: (e) => { set[k] = e.target.value; } }))), many),
+    h('p', { class: 'hint' }, 'Boxes you leave empty are not changed. Choose a category first to price one kind at a time.'))),
+    total, rows, h('div', {}, more),
   ];
+}
+
+/** Category tick boxes in the same groups as the menu. Only the ones products can go in directly. */
+function categoryGroups(p, toggle) {
+  const cats = D.settings.collections.filter((c) => c.rule === 'category' && !c.value);
+  const inside = (h) => cats.filter((c) => c.parent === h);
+  const end = (c) => !inside(c.handle).length || p.categories.includes(c.handle);
+  const groups = new Map();
+  for (const c of cats.filter(end)) {
+    const name = c.parent ? pathName(byHandle(c.parent)) : 'More';
+    groups.set(name, [...(groups.get(name) || []), c]);
+  }
+  return [...groups].map(([name, list]) => h('div', { class: 'catset' }, h('span', { class: 'lab' }, name), h('div', { class: 'chipset' }, list.map((c) => toggle(p.categories, c.handle, c.title)))));
 }
 
 function productEditor(p) {
@@ -367,7 +422,7 @@ function productEditor(p) {
   const oops = (key) => (errors[key] = h('p', { class: 'bad', hidden: true, role: 'alert' }));
   const input = (key, label, attrs = {}, hint = '') => {
     const id = `p-${key}`;
-    return h('div', { class: `f ${attrs.wide ? 'f--wide' : ''}` }, h('label', { for: id }, label), h('input', { id, ...attrs, wide: null, value: p[key] ?? '', oninput: (e) => { p[key] = e.target.value; changed(); } }), hint && h('p', { class: 'hint' }, hint), oops(key));
+    return h('div', { class: `f ${attrs.wide ? 'f--wide' : ''}` }, h('label', { for: id }, label), h('input', { id, ...attrs, wide: null, value: p[key] || '', oninput: (e) => { p[key] = e.target.value; changed(); } }), hint && h('p', { class: 'hint' }, hint), oops(key));
   };
   const toggle = (arr, value, label) => h('label', { class: 'chipbox' }, h('input', { type: 'checkbox', checked: arr.includes(value), onchange: (e) => { if (e.target.checked) arr.push(value); else arr.splice(arr.indexOf(value), 1); changed(); } }), h('span', {}, label));
 
@@ -381,7 +436,7 @@ function productEditor(p) {
       drawColours();
     } }), h('span', {}, z))));
   };
-  const own = h('input', { 'aria-label': 'Your own size', placeholder: 'Your own size, like 2 to 3 years', maxlength: 16 });
+  const own = h('input', { 'aria-label': 'Your own size', placeholder: 'Your own size, like 32 x 30', maxlength: 16 });
   const addOwn = () => { const z = own.value.trim(); if (z && !p.sizes.includes(z)) { p.sizes.push(z); changed(); drawSizes(); drawColours(); } own.value = ''; };
 
   /* Colours, each with its own photos and stock */
@@ -422,11 +477,11 @@ function productEditor(p) {
   drawColours();
   return [
     head(fresh ? 'Add a product' : p.title, p.sample ? 'This is a sample. It becomes yours when you save it.' : '', h('button', { type: 'button', class: 'btn btn--plain', onclick: async () => { if (!dirty || await ask('Leave without saving?', 'Your changes to this product will be lost.', 'Leave')) { dirty = false; editing = null; render(); } } }, 'Back to products'), !fresh && h('a', { class: 'btn btn--plain', href: `/products/${p.handle}`, target: '_blank', rel: 'noopener' }, 'View in shop')),
-    h('section', { class: 'box' }, h('div', { class: 'grid' }, input('title', 'Name', { wide: true, maxlength: 120 }), input('price', 'Price in ₹', { type: 'number', min: 0, step: 'any' }, 'The price shoppers pay, tax included.'), input('compareAt', 'Price before discount in ₹', { type: 'number', min: 0, step: 'any' }, 'Optional. Shown crossed out.'))),
+    h('section', { class: 'box' }, h('div', { class: 'grid' }, input('title', 'Name', { wide: true, maxlength: 120 }), input('price', 'Price in ₹', { type: 'number', min: 0, step: 'any' }, 'What shoppers pay, tax included. Leave empty to show “Price coming soon”.'), input('compareAt', 'Price before discount in ₹', { type: 'number', min: 0, step: 'any' }, 'Optional. Shown crossed out.'))),
     h('section', { class: 'box' }, h('h2', {}, 'Sizes'), sizes, h('div', { class: 'addrow' }, own, h('button', { type: 'button', class: 'btn btn--plain', onclick: addOwn }, 'Add size')), oops('sizes')),
     h('section', { class: 'box' }, h('h2', {}, 'Colours, photos and stock'), h('p', { class: 'hint' }, 'Each colour has its own photos, up to 30. When a shopper picks a colour, its photos show. Tall photos, 3 by 4, look best.'), colours, oops('colors'),
       h('button', { type: 'button', class: 'btn btn--plain', onclick: () => { p.colors.push({ name: '', hex: '#c8456b', images: [], stock: {} }); changed(); drawColours(); } }, icon('plus'), 'Add another colour')),
-    h('section', { class: 'box' }, h('h2', {}, 'Where it shows'), h('span', { class: 'lab' }, 'Categories'), h('div', { class: 'chipset' }, s.collections.filter((c) => c.rule === 'category').map((c) => toggle(p.categories, c.handle, c.title))), h('span', { class: 'lab' }, 'Labels'), h('div', { class: 'chipset' }, s.collections.filter((c) => c.rule === 'tag').map((c) => toggle(p.tags, c.value, c.title))),
+    h('section', { class: 'box' }, h('h2', {}, 'Where it shows'), h('p', { class: 'hint' }, 'Tick the closest match. The product also shows in the categories above it, so an Oxford shirt appears under Shirts and Topwear too.'), categoryGroups(p, toggle), h('span', { class: 'lab' }, 'Labels'), h('div', { class: 'chipset' }, s.collections.filter((c) => c.rule === 'tag').map((c) => toggle(p.tags, c.value, c.title))),
       h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: p.status !== 'draft', onchange: (e) => { p.status = e.target.checked ? 'active' : 'draft'; changed(); } }), h('span', {}, 'Show this product in the shop'))),
     h('section', { class: 'box' }, h('h2', {}, 'Description'), h('textarea', { rows: 5, 'aria-label': 'Description', value: p.description, oninput: (e) => { p.description = e.target.value; changed(); } }),
       field({ key: 'details', label: 'Details', type: 'list', one: 'detail', blank: { label: '', value: '' }, fields: [{ key: 'label', label: 'Name' }, { key: 'value', label: 'Detail' }] }, details, changed)),
@@ -435,6 +490,154 @@ function productEditor(p) {
       try { D.checklist = (await api(`products/${p.id}/delete`, {})).checklist; D.products = D.products.filter((x) => x.id !== p.id); dirty = false; editing = null; note('Product deleted'); render(); } catch (err) { note(err.message, true); }
     } }, 'Delete product'), save),
   ];
+}
+
+/* ---------- Many products at once, from a folder of photos ---------- */
+
+let bulk = null;
+
+const SIZE_SETS = {
+  top: ['S to XXL', ['S', 'M', 'L', 'XL', 'XXL']],
+  waist: ['Waist 28 to 38', ['28', '30', '32', '34', '36', '38']],
+  plus: ['3XL to 5XL', ['3XL', '4XL', '5XL']],
+  one: ['One size', ['Free Size']],
+};
+const SHADES = {
+  black: '#23222a', white: '#f2f1ee', grey: '#9a9ca3', gray: '#9a9ca3', charcoal: '#4d5059', navy: '#25335f', blue: '#3a5fa8', sky: '#8db2d6', indigo: '#3b4c7c', teal: '#0f6f7c',
+  green: '#2f6b4a', olive: '#5f6638', sage: '#8fa287', mint: '#a9d1bd', maroon: '#6d202e', wine: '#6d202e', red: '#b3261e', rust: '#a9512c', orange: '#d9722b', mustard: '#cf9a2e', yellow: '#e3c13c',
+  beige: '#cbb592', cream: '#e6dcc3', khaki: '#a89668', tan: '#b98f62', brown: '#6d4b35', pink: '#d99aa8', purple: '#6b4f8f', lavender: '#b3a7d6',
+};
+
+const slugOf = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** "02_harbour-oxford-shirt" becomes "Harbour oxford shirt". Names already typed with capitals are kept. */
+const nameOf = (s) => {
+  const t = s.replace(/[_-]+/g, ' ').replace(/^\s*\d+[.)\s]+(?=\D)/, '').replace(/\s+/g, ' ').trim();
+  return /[A-Z]/.test(t) ? t : t.charAt(0).toUpperCase() + t.slice(1);
+};
+const categoryNamed = (folder) => {
+  const bare = (x) => slugOf(x).replace(/s$/, '');
+  const want = bare(nameOf(folder));
+  return D.settings.collections.find((c) => c.rule === 'category' && !c.value && [c.handle, c.title].some((x) => bare(x) === want));
+};
+const sizesFor = (handle) => {
+  if (/plus-size/.test(handle)) return 'plus';
+  if (handle === 'socks') return 'one';
+  const waist = byHandle(handle)?.parent === 'bottomwear' && !/pyjama|korean|airy/.test(handle);
+  return waist ? 'waist' : 'top';
+};
+
+/** Reads  Category / Product / Colour / photos.  Category and colour folders are optional. */
+function readFolder(files) {
+  const rows = new Map();
+  const list = [...files].filter((f) => f.type.startsWith('image/')).sort((a, b) => a.webkitRelativePath.localeCompare(b.webkitRelativePath, 'en', { numeric: true }));
+  for (const file of list) {
+    const dirs = file.webkitRelativePath.split('/').slice(1, -1);
+    let category = null;
+    while (dirs.length && categoryNamed(dirs[0])) category = categoryNamed(dirs.shift());
+    const title = nameOf(dirs[0] || file.name.replace(/\.\w+$/, '').replace(/[\s_-]*\(?\d+\)?$/, '')).slice(0, 120);
+    const colour = nameOf(dirs[1] || '').slice(0, 30);
+    const key = `${category?.handle || ''}|${title.toLowerCase()}`;
+    if (!rows.has(key)) rows.set(key, { on: true, title, category: category?.handle || '', price: '', compareAt: '', sizes: sizesFor(category?.handle || ''), stock: '', colours: new Map(), error: '' });
+    const { colours } = rows.get(key);
+    colours.set(colour, [...(colours.get(colour) || []), file].slice(0, 30));
+  }
+  return [...rows.values()];
+}
+
+/** The shade for a colour patch: from its name when we know it, otherwise from the middle of the photo. */
+async function shadeOf(name, file) {
+  const word = name.toLowerCase().split(/\s+/).reverse().find((w) => SHADES[w]);
+  if (word) {
+    // "Dark blue" and "light blue" are steps away from plain blue.
+    const to = /\bdark\b/i.test(name) ? 0 : /\b(light|pale)\b/i.test(name) ? 255 : null;
+    if (to === null) return SHADES[word];
+    return `#${[1, 3, 5].map((i) => parseInt(SHADES[word].slice(i, i + 2), 16)).map((v) => Math.round(v + (to - v) * 0.4).toString(16).padStart(2, '0')).join('')}`;
+  }
+  try {
+    const bmp = await createImageBitmap(file);
+    const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 });
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(bmp, bmp.width * 0.4, bmp.height * 0.4, bmp.width * 0.2, bmp.height * 0.2, 0, 0, 1, 1);
+    return `#${[...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+  } catch { return '#8a8a92'; }
+}
+
+function bulkScreen() {
+  const rows = bulk.rows;
+  const leave = async () => { if (!dirty || await ask('Leave without adding?', 'The products on this screen are not in the shop yet.', 'Leave')) { dirty = false; bulk = null; render(); } };
+  const top = head('Add many at once', 'Choose one folder of photos. Each product folder inside it becomes a product.', h('button', { type: 'button', class: 'btn btn--plain', onclick: leave }, 'Back to products'));
+  const chooser = h('label', { class: 'btn' }, rows ? 'Choose another folder' : 'Choose a folder', h('input', {
+    type: 'file', webkitdirectory: true, multiple: true, class: 'vh', 'data-folder': true,
+    onchange: (e) => {
+      const found = readFolder(e.target.files);
+      if (!found.length) { note('No photos were found in that folder.', true); return; }
+      bulk.rows = found;
+      dirty = true;
+      render();
+    },
+  }));
+  const guide = h('section', { class: 'box' }, h('h2', {}, 'How to arrange the folder'),
+    h('pre', { class: 'tree' }, 'My photos\n   Oxford Shirts            the category, spelled as in your menu\n      Harbour Oxford Shirt  the product name shoppers see\n         Sky                the colour\n            1.jpg           the main photo\n            2.jpg\n         White\n            1.jpg'),
+    h('p', { class: 'hint' }, 'The category and colour folders are optional. You can fix everything on the next screen before it goes into the shop.'), h('div', {}, chooser));
+  if (!rows) return [top, guide];
+
+  const categories = [['', 'Choose a category'], ...D.settings.collections.filter((c) => c.rule === 'category' && !c.value).map((c) => [c.handle, pathName(c)])];
+  const sets = Object.entries(SIZE_SETS).map(([k, [label]]) => [k, label]);
+  const pick = (options, value, onchange, label) => h('select', { 'aria-label': label, onchange: (e) => onchange(e.target.value) }, options.map(([v, t]) => h('option', { value: v, selected: v === value }, t)));
+  const num = (row, key, label) => h('input', { type: 'number', min: 0, step: key === 'stock' ? 1 : 'any', value: row[key], 'aria-label': `${label} of ${row.title}`, oninput: (e) => { row[key] = e.target.value; } });
+
+  const line = (row) => {
+    const files = [...row.colours.values()].flat();
+    const named = [...row.colours].map(([name, list]) => `${name || 'One colour'}, ${list.length} ${list.length === 1 ? 'photo' : 'photos'}`).join('; ');
+    row.thumb ||= URL.createObjectURL(files[0]);
+    return h('article', { class: row.error ? 'is-bad' : '' },
+      h('input', { type: 'checkbox', checked: row.on, 'aria-label': `Add ${row.title}`, onchange: (e) => { row.on = e.target.checked; count(); } }), h('img', { src: row.thumb, alt: '' }),
+      h('div', { class: 'bulk__name' }, h('input', { value: row.title, maxlength: 120, 'aria-label': 'Product name', oninput: (e) => { row.title = e.target.value; } }), pick(categories, row.category, (v) => { row.category = v; }, `Category of ${row.title}`), h('span', {}, named), row.error && h('p', { class: 'bad' }, row.error)),
+      h('label', {}, 'Price ₹', num(row, 'price', 'Price')), h('label', {}, 'Was ₹', num(row, 'compareAt', 'Old price')), h('label', {}, 'Sizes', pick(sets, row.sizes, (v) => { row.sizes = v; }, `Sizes of ${row.title}`)), h('label', {}, 'Stock per size', num(row, 'stock', 'Stock')));
+  };
+
+  const all = { price: '', compareAt: '', stock: '' };
+  const fill = h('section', { class: 'box' }, h('h2', {}, 'Fill in every row at once'), h('div', { class: 'inline' },
+    ...[['price', 'Price ₹'], ['compareAt', 'Was ₹'], ['stock', 'Stock per size']].map(([k, label]) => h('label', {}, label, h('input', { type: 'number', min: 0, 'data-all': k, oninput: (e) => { all[k] = e.target.value; } }))),
+    h('button', { type: 'button', class: 'btn btn--plain', onclick: () => { for (const r of rows) for (const k of Object.keys(all)) if (all[k] !== '') r[k] = all[k]; render(); } }, 'Fill in')), h('p', { class: 'hint' }, 'Boxes you leave empty here are not changed.'));
+
+  const mine = h('input', { type: 'checkbox', 'data-mine': true, checked: Boolean(bulk.mine), onchange: (e) => { bulk.mine = e.target.checked; count(); } });
+  const add = h('button', { type: 'button', class: 'btn', 'data-add-all': true, onclick: () => addAll() });
+  const count = () => { const n = rows.filter((r) => r.on).length; add.textContent = n ? `Add ${n} ${n === 1 ? 'product' : 'products'}` : 'Nothing ticked'; add.disabled = !n || !bulk.mine; };
+
+  const addAll = async () => {
+    add.disabled = true;
+    let done = 0;
+    const chosen = rows.filter((r) => r.on);
+    for (const row of chosen) {
+      row.error = !row.title.trim() ? 'Type a name.' : Number(row.price) > 0 && row.stock === '' ? 'Type how many you have in each size. 0 shows as sold out.' : '';
+      if (row.error) continue;
+      add.textContent = `Adding ${done + 1} of ${chosen.length}`;
+      try {
+        const sizes = SIZE_SETS[row.sizes][1];
+        const colors = [];
+        for (const [name, files] of row.colours) {
+          const images = [];
+          for (const f of files) images.push(await upload(f));
+          colors.push({ name: name || 'As shown', hex: await shadeOf(name, files[0]), images, stock: Object.fromEntries(sizes.map((z) => [z, Math.trunc(Number(row.stock)) || 0])) });
+        }
+        const r = await api('products', { ...blankProduct(), title: row.title, price: Number(row.price), compareAt: row.compareAt ? Number(row.compareAt) : null, categories: row.category ? [row.category] : [], sizes, colors, details: [] });
+        D.products.unshift(r.product);
+        D.checklist = r.checklist;
+        row.added = true;
+        done += 1;
+      } catch (err) { row.error = err.message; }
+    }
+    bulk.rows = rows.filter((r) => !r.added);
+    const left = bulk.rows.filter((r) => r.error).length;
+    if (!bulk.rows.length) { dirty = false; bulk = null; }
+    note(`${done} ${done === 1 ? 'product' : 'products'} added${left ? `, ${left} still ${left === 1 ? 'needs' : 'need'} something` : ''}`, left > 0);
+    render();
+  };
+
+  count();
+  return [top, h('div', { class: 'tip' }, h('p', {}, `${rows.length} ${rows.length === 1 ? 'product' : 'products'} found. Check the names, then type prices and stock. A product with no price shows as “Price coming soon”.`), chooser), fill, h('div', { class: 'bulk' }, rows.map(line)),
+    h('div', { class: 'savebar' }, h('label', { class: 'tick' }, mine, h('span', {}, 'I took these photos or have permission to use them')), add)];
 }
 
 /* ---------- Orders ---------- */
@@ -492,9 +695,11 @@ $('.side').addEventListener('click', async (e) => {
     if (!(await ask('Leave without saving?', 'The changes on this screen will be lost.', 'Leave'))) return;
     dirty = false;
     editing = null;
+    bulk = null;
     if (location.hash === a.getAttribute('href')) render(); else location.hash = a.getAttribute('href');
   } else if (a) {
     editing = null;
+    bulk = null;
     if (location.hash === a.getAttribute('href')) render();
   }
   if (e.target.closest('[data-signout]')) { await api('logout', {}).catch(() => {}); location.href = '/admin'; }

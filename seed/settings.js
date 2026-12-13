@@ -1,72 +1,108 @@
 import { defaultPages } from './pages.js';
 
+/*
+ * Collections.
+ * rule "category" lists the products ticked for it, plus everything in the categories inside it.
+ * "parent" puts one category inside another, and the menu builds its dropdowns from that.
+ * A category with a "value" also shows the products of that other category.
+ */
+const category = (handle, title, parent, description, value = '') => ({ handle, title, parent, description, image: '', rule: 'category', value });
+const label = (handle, title, value, description) => ({ handle, title, parent: '', description, image: '', rule: 'tag', value });
+
+const collections = () => [
+  category('topwear', 'Topwear', '', 'T-shirts, shirts and polos for every day of the week.'),
+
+  category('t-shirts', 'T-shirts', 'topwear', 'Plain, printed, oversized and more.'),
+  category('plain-t-shirts', 'Plain T-shirts', 't-shirts', 'One colour, no print, easy to match.'),
+  category('printed-t-shirts', 'Printed T-shirts', 't-shirts', 'Graphics and patterns for when plain won’t do.'),
+  category('active-t-shirts', 'Active T-shirts', 't-shirts', 'Light T-shirts for the gym, a run or a hot commute.'),
+  category('regular-fit-t-shirts', 'Regular Fit T-shirts', 't-shirts', 'The classic cut, not tight and not loose.'),
+  category('oversized-t-shirts', 'Oversized T-shirts', 't-shirts', 'Dropped shoulders and a roomy cut.'),
+  category('polo-t-shirts', 'Polo T-shirts', 't-shirts', 'A collar and a few buttons. Smart without the effort.'),
+  category('plus-size-t-shirts', 'Plus Size T-shirts', 't-shirts', 'Sizes from 3XL up, cut with room to move.'),
+  category('full-sleeve-t-shirts', 'Full Sleeve T-shirts', 't-shirts', 'Long sleeves for cooler days.'),
+
+  category('shirts', 'Shirts', 'topwear', 'From office Oxfords to weekend flannels.'),
+  category('plain-shirts', 'Plain Shirts', 'shirts', 'Clean single-colour shirts for work and after.'),
+  category('satin-shirts', 'Satin Shirts', 'shirts', 'A soft shine for evenings and parties.'),
+  category('flannel-shirts', 'Flannel Shirts', 'shirts', 'Brushed checks to wear open or buttoned.'),
+  category('oxford-shirts', 'Oxford Shirts', 'shirts', 'The everyday smart shirt, with a bit of texture.'),
+  category('corduroy-shirts', 'Corduroy Shirts', 'shirts', 'Soft ridges, good alone or as a layer.'),
+  category('linen-shirts', 'Linen Shirts', 'shirts', 'Light and breathable for warm days.'),
+
+  category('polos', 'Polos', 'topwear', 'Every polo in the shop.', 'polo-t-shirts'),
+
+  category('bottomwear', 'Bottomwear', '', 'Trousers, jeans, cargos and pyjamas.'),
+  category('trousers', 'Trousers', 'bottomwear', 'Everyday pairs that go with most things.'),
+  category('pyjamas', 'Pyjamas', 'bottomwear', 'Relaxed pairs for home and sleep.'),
+  category('airy-cotton-trousers', 'Airy Cotton Trousers', 'bottomwear', 'Loose, light pairs for hot weather.'),
+  category('korean-pants', 'Korean Pants', 'bottomwear', 'Wide, straight and easy to style.'),
+  category('formal-pants', 'Formal Pants', 'bottomwear', 'Sharp creases for the office and events.'),
+  category('chinos', 'Chinos', 'bottomwear', 'Smarter than jeans, softer than formals.'),
+  category('pinstripe-trousers', 'Pinstripe Trousers', 'bottomwear', 'Fine vertical lines for a dressed-up look.'),
+  category('jeans', 'Jeans', 'bottomwear', 'Denim for any day.'),
+  category('cargo-pants', 'Cargo Pants', 'bottomwear', 'Extra pockets for everything you carry.'),
+
+  category('combos', 'Combos', '', 'Packs and matched outfits at one price.'),
+  category('winterwear', 'Winterwear', '', 'Hoodies, sweatshirts, sweaters and jackets.'),
+  category('socks', 'Socks', '', 'Everyday pairs, plain, striped and colour block.'),
+
+  label('new-arrivals', 'New Arrivals', 'new', 'The latest styles in the shop.'),
+  label('best-sellers', 'Best Sellers', 'best', 'A good place to start.'),
+  label('trending', 'Trending', 'trending', 'Our picks of the moment.'),
+  label('office', 'Office Days', 'office', 'Shirts, polos and trousers for the working week.'),
+  label('weekend', 'Weekends', 'weekend', 'Easy pieces for days off.'),
+  { handle: 'under-999', title: 'Under ₹999', parent: '', description: 'Good finds for less than a thousand rupees.', image: '', rule: 'maxPrice', value: '999' },
+  { handle: 'all', title: 'All Clothing', parent: '', description: 'Everything in the shop.', image: '', rule: 'all', value: '' },
+];
+
 /** Starting settings. After the first run these live in data/settings.json and are edited in the admin page. */
 export const defaultSettings = () => ({
   brand: {
     name: 'TrendBrand',
-    tagline: 'Ready-to-wear for every day and every function',
+    tagline: 'Everyday clothes for men',
     logo: '',
-    description: 'Shop suit sets, kurta sets, gowns, sarees, lehengas and co-ords online, delivered across India.',
+    description: 'Shop men’s T-shirts, shirts, polos, trousers, jeans, cargos, winterwear, socks and combos online, delivered across India.',
   },
 
   announcements: ['Free delivery across India', 'Buy any 2, save 10% in your cart', 'Cash on delivery available'],
 
+  // A menu link to a category shows the categories inside it as a dropdown.
   menu: [
-    { label: 'New in', link: '/collections/new-in' },
-    { label: 'Best sellers', link: '/collections/best-sellers' },
-    { label: 'Suit sets', link: '/collections/suit-sets' },
-    { label: 'Kurta sets', link: '/collections/kurta-sets' },
-    { label: 'Gowns', link: '/collections/gowns' },
-    { label: 'Sarees', link: '/collections/sarees' },
-    { label: 'Lehengas', link: '/collections/lehengas' },
-    { label: 'Indo-western', link: '/collections/indo-western' },
-    { label: 'Co-ords', link: '/collections/co-ords' },
-    { label: 'Under ₹999', link: '/collections/under-999' },
+    { label: 'Topwear', link: '/collections/topwear' },
+    { label: 'Bottomwear', link: '/collections/bottomwear' },
+    { label: 'Combos', link: '/collections/combos' },
+    { label: 'New Arrivals', link: '/collections/new-arrivals' },
+    { label: 'Winterwear', link: '/collections/winterwear' },
+    { label: 'Socks', link: '/collections/socks' },
   ],
 
-  // rule: "category" lists products you put in it. The others fill themselves.
-  collections: [
-    { handle: 'suit-sets', title: 'Suit sets', description: 'Kurta, bottom and dupatta, matched and ready to wear.', image: '', rule: 'category', value: '' },
-    { handle: 'kurta-sets', title: 'Kurta sets', description: 'Easy two-piece sets for work, college and weekends.', image: '', rule: 'category', value: '' },
-    { handle: 'gowns', title: 'Gowns', description: 'Full-length flare for evenings and receptions.', image: '', rule: 'category', value: '' },
-    { handle: 'sarees', title: 'Sarees', description: 'Six yards for festivals, functions and everyday drapes.', image: '', rule: 'category', value: '' },
-    { handle: 'lehengas', title: 'Lehengas', description: 'Twirl-ready sets for weddings and sangeet nights.', image: '', rule: 'category', value: '' },
-    { handle: 'indo-western', title: 'Indo-western', description: 'Skirts, jackets and drapes that mix both wardrobes.', image: '', rule: 'category', value: '' },
-    { handle: 'co-ords', title: 'Co-ords', description: 'Matching tops and bottoms. One decision, full outfit.', image: '', rule: 'category', value: '' },
-    { handle: 'best-sellers', title: 'Best sellers', description: 'The styles you have picked as your strongest.', image: '', rule: 'tag', value: 'best' },
-    { handle: 'trending', title: 'Trending', description: 'What everyone is looking at right now.', image: '', rule: 'tag', value: 'trending' },
-    { handle: 'new-in', title: 'New in', description: 'The latest styles in the shop.', image: '', rule: 'tag', value: 'new' },
-    { handle: 'wedding', title: 'Wedding guest', description: 'Outfits for the big day and every event around it.', image: '', rule: 'tag', value: 'wedding' },
-    { handle: 'festive', title: 'Festive', description: 'Colour and sparkle for the festival calendar.', image: '', rule: 'tag', value: 'festive' },
-    { handle: 'everyday', title: 'Everyday', description: 'Comfortable sets you can wear on repeat.', image: '', rule: 'tag', value: 'everyday' },
-    { handle: 'under-999', title: 'Under ₹999', description: 'Good-looking sets that cost less than a thousand.', image: '', rule: 'maxPrice', value: '999' },
-    { handle: 'all', title: 'All clothing', description: 'Everything in the shop.', image: '', rule: 'all', value: '' },
-  ],
+  collections: collections(),
 
   home: {
     slides: [
-      { heading: 'New colours just landed', text: 'Fresh suit sets, kurtas and co-ords in this week’s drop.', button: 'See what’s new', link: '/collections/new-in', image: '', colour: '#2f22c9' },
-      { heading: 'Dressed for the function', text: 'Lehengas, gowns and sarees for weddings, sangeets and festivals.', button: 'Shop wedding guest', link: '/collections/wedding', image: '', colour: '#6b1730' },
-      { heading: 'Pick two, save 10%', text: 'Mix any sizes, colours and styles. Your cart takes the discount off for you.', button: 'Start choosing', link: '/collections/all', image: '', colour: '#0d6b4f' },
+      { heading: 'New arrivals are in', text: 'The latest T-shirts, shirts and trousers, ready to order.', button: 'See what’s new', link: '/collections/new-arrivals', image: '', colour: '#2f22c9' },
+      { heading: 'Layer up for winter', text: 'Hoodies, sweatshirts, sweaters and jackets for cold days.', button: 'Shop winterwear', link: '/collections/winterwear', image: '', colour: '#0f3d4c' },
+      { heading: 'One pick, sorted', text: 'Packs and matched outfits at a single price.', button: 'Shop combos', link: '/collections/combos', image: '', colour: '#7a2e12' },
     ],
-    categories: ['suit-sets', 'kurta-sets', 'gowns', 'sarees', 'lehengas', 'indo-western', 'co-ords'],
+    categories: ['t-shirts', 'shirts', 'polos', 'trousers', 'jeans', 'cargo-pants', 'winterwear', 'combos'],
     rows: [
-      { title: 'Best sellers', collection: 'best-sellers', style: 'grid', count: 10 },
-      { title: 'Trending now', collection: 'trending', style: 'slider', count: 10 },
-      { title: 'Festive picks', collection: 'festive', style: 'slider', count: 10 },
-      { title: 'New in', collection: 'new-in', style: 'grid', count: 10 },
+      { title: 'Best Sellers', collection: 'best-sellers', style: 'grid', count: 10 },
+      { title: 'New Arrivals', collection: 'new-arrivals', style: 'slider', count: 10 },
+      { title: 'Winterwear', collection: 'winterwear', style: 'slider', count: 10 },
+      { title: 'Under ₹999', collection: 'under-999', style: 'slider', count: 10 },
     ],
     banners: [
-      { heading: 'Gowns with full flare', text: 'Made for entrances.', link: '/collections/gowns', image: '', colour: '#0f6f7c' },
-      { heading: 'Sarees for every mood', text: 'Plain, printed and worked.', link: '/collections/sarees', image: '', colour: '#b4512a' },
+      { heading: 'Shirts for work and after', text: 'Oxford, linen, satin, flannel and corduroy.', link: '/collections/shirts', image: '', colour: '#0f5c55' },
+      { heading: 'Trousers for every plan', text: 'Chinos, cargos, Korean pants and jeans.', link: '/collections/bottomwear', image: '', colour: '#8a4b16' },
     ],
     occasions: [
-      { heading: 'Wedding guest', link: '/collections/wedding', image: '', colour: '#c8456b' },
-      { heading: 'Festive', link: '/collections/festive', image: '', colour: '#e79a12' },
-      { heading: 'Everyday', link: '/collections/everyday', image: '', colour: '#7fb2dc' },
+      { heading: 'Office days', link: '/collections/office', image: '', colour: '#23305e' },
+      { heading: 'Weekends', link: '/collections/weekend', image: '', colour: '#5d6437' },
+      { heading: 'Cold mornings', link: '/collections/winterwear', image: '', colour: '#6a1f2c' },
     ],
     faqs: [
-      { q: 'How do I find my size?', a: 'Open the size guide on any product page and compare it with a garment that already fits you. If you are between two sizes, take the larger one.' },
+      { q: 'How do I find my size?', a: 'Open the size guide on any product page and compare it with something that already fits you. If you are between two sizes, take the larger one.' },
       { q: 'When will my order arrive?', a: 'Most orders arrive in {{standardDays}} days. The product page and checkout show the dates for your order.' },
       { q: 'Can I pay when it arrives?', a: '{{codLine}}' },
       { q: 'What if it doesn’t fit?', a: 'Ask for an exchange or return within {{returnDays}} days of delivery. Keep the tags on and don’t wash the piece.' },
@@ -92,16 +128,39 @@ export const defaultSettings = () => ({
 
   social: { instagram: '', facebook: '', youtube: '', pinterest: '' },
 
+  // Each table belongs to a category. The first column also shows on the size buttons.
   sizeGuide: {
-    note: 'Body measurements in inches. Measure over light clothing and keep the tape relaxed.',
-    columns: ['Bust', 'Waist', 'Hip'],
-    rows: [
-      { size: 'XS', values: [34, 28, 36] },
-      { size: 'S', values: [36, 30, 38] },
-      { size: 'M', values: [38, 32, 40] },
-      { size: 'L', values: [40, 34, 42] },
-      { size: 'XL', values: [42, 36, 44] },
-      { size: 'XXL', values: [44, 38, 46] },
+    note: 'Measurements are in inches. Measure over light clothing and keep the tape relaxed.',
+    tables: [
+      {
+        title: 'Topwear',
+        collection: 'topwear',
+        columns: ['Chest', 'Shoulder', 'Length'],
+        rows: [
+          { size: 'S', values: [36, 17, 27] },
+          { size: 'M', values: [38, 17.5, 28] },
+          { size: 'L', values: [40, 18, 29] },
+          { size: 'XL', values: [42, 18.5, 30] },
+          { size: 'XXL', values: [44, 19.5, 31] },
+          { size: '3XL', values: [46, 20, 31.5] },
+          { size: '4XL', values: [48, 20.5, 32] },
+          { size: '5XL', values: [50, 21, 32.5] },
+        ],
+      },
+      {
+        title: 'Bottomwear',
+        collection: 'bottomwear',
+        columns: ['Waist', 'Hip', 'Length'],
+        rows: [
+          { size: '28', values: [28, 35, 39] },
+          { size: '30 / S', values: [30, 37, 40] },
+          { size: '32 / M', values: [32, 39, 40] },
+          { size: '34 / L', values: [34, 41, 41] },
+          { size: '36 / XL', values: [36, 43, 41] },
+          { size: '38 / XXL', values: [38, 45, 42] },
+          { size: '40 / 3XL', values: [40, 47, 42] },
+        ],
+      },
     ],
   },
 

@@ -7,6 +7,7 @@ export function initDialogs() {
   document.addEventListener('click', (e) => {
     const opener = e.target.closest('[data-open]');
     if (opener) {
+      if (opener.dataset.chart) showChart(opener.dataset.chart);
       // From the menu or bottom tabs, swap drawers instead of stacking them.
       opener.closest('dialog.drawer')?.close();
       openDialog(opener.dataset.open);
@@ -22,6 +23,7 @@ export function initDialogs() {
     }
   });
 
+  $$('#size-guide [data-chart-tab]').forEach((b) => b.addEventListener('click', () => showChart(b.dataset.chartTab)));
   $$('#size-guide [data-unit]').forEach((b) => b.addEventListener('click', () => {
     $$('#size-guide [data-unit]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     $$('#size-guide [data-in]').forEach((td) => {
@@ -29,6 +31,31 @@ export function initDialogs() {
       td.textContent = b.dataset.unit === 'cm' && Number.isFinite(n) ? Math.round(n * 2.54) : td.dataset.in;
     });
   }));
+}
+
+/** Opens the size table that fits the product: topwear or bottomwear. */
+function showChart(n) {
+  $$('#size-guide [data-chart-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chartTab === String(n))));
+  $$('#size-guide [data-chart-table]').forEach((t) => { t.hidden = t.dataset.chartTable !== String(n); });
+}
+
+/* ---------- Dropdown menus. Hovering opens them too, this adds taps and the keyboard. ---------- */
+
+export function initMenus() {
+  const items = $$('[data-drop]');
+  const set = (li, on) => { li.classList.toggle('is-open', on); $('.nav__more', li).setAttribute('aria-expanded', String(on)); };
+  const closeAll = () => items.forEach((li) => set(li, false));
+  for (const li of items) {
+    $('.nav__more', li).addEventListener('click', () => { const on = !li.classList.contains('is-open'); closeAll(); set(li, on); });
+    li.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !li.classList.contains('is-open')) return;
+      set(li, false);
+      $('.nav__more', li).focus();
+    });
+    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget)) set(li, false); });
+    li.addEventListener('pointerleave', () => set(li, false));
+  }
+  document.addEventListener('click', (e) => { if (!e.target.closest('[data-drop]')) closeAll(); });
 }
 
 /* ---------- Announcement strip, header, back to top ---------- */
@@ -307,7 +334,7 @@ export function initSearch() {
       const groups = r.collections.length
         ? `<ul class="chips">${r.collections.map((c) => `<li><a class="chip" href="${esc(c.url)}">${esc(c.title)}</a></li>`).join('')}</ul>` : '';
       const items = r.products.length
-        ? `<div class="finder__grid">${r.products.map((p) => `<a href="${esc(p.url)}"><img src="${esc(p.image)}" alt="" width="180" height="240"><span>${esc(p.title)}</span><b>${p.inStock ? rupees(p.price) : 'Sold out'}</b></a>`).join('')}</div>
+        ? `<div class="finder__grid">${r.products.map((p) => `<a href="${esc(p.url)}"><img src="${esc(p.image)}" alt="" width="180" height="240"><span>${esc(p.title)}</span><b>${p.soon ? 'Price coming soon' : p.inStock ? rupees(p.price) : 'Sold out'}</b></a>`).join('')}</div>
            <a class="link" href="/search?q=${encodeURIComponent(q)}">See all ${r.total} ${r.total === 1 ? 'result' : 'results'}</a>`
         : `<p>Nothing found for “${esc(q)}”. Try a shorter word or a colour.</p>${popular}`;
       box.innerHTML = groups + items;
